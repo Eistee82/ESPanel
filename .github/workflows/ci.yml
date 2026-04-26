@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  native-tests:
+    name: Native Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Run native tests
+        run: pio test -e native -v
+
+  build:
+    name: Build firmware
+    runs-on: ubuntu-latest
+    needs: native-tests
+    strategy:
+      fail-fast: false
+      matrix:
+        env:
+          - ttgo-lora32
+          - esp32-ssd1306-i2c
+          - esp32-sh1106-i2c
+          - esp32-ssd1306-128x32
+          - esp32-s3-ssd1306
+          - esp32-c3-ssd1306
+          - heltec-wifi-kit-32-v2
+          - heltec-wifi-kit-32-v3
+          - heltec-wifi-lora-32-v2
+          - heltec-wifi-lora-32-v3
+          - wemos-lolin32-oled
+          - wemos-d1-mini-ssd1306
+          - wemos-d1-mini-oled-shield
+          - esp32-nokia5110-spi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini') }}
+          restore-keys: pio-${{ runner.os }}-${{ matrix.env }}-
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build ${{ matrix.env }}
+        run: pio run -e ${{ matrix.env }}
+      - name: Upload firmware artefact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.env }}
+          path: .pio/build/${{ matrix.env }}/firmware.bin
+          retention-days: 7
+
+  filesystem-build:
+    name: Build LittleFS image
+    runs-on: ubuntu-latest
+    needs: native-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build filesystem
+        run: pio run -e ttgo-lora32 -t buildfs
+
+  lint:
+    name: Lint (clang-format + cppcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y clang-format cppcheck
+      - name: clang-format check
+        run: |
+          files=$(find src include test/test_native -name '*.cpp' -o -name '*.h' 2>/dev/null)
+          if [ -n "$files" ]; then
+            clang-format --dry-run --Werror $files
+          fi
+      - name: cppcheck
+        run: cppcheck --enable=warning,style --error-exitcode=1 --inline-suppr --suppress=missingIncludeSystem src/ include/

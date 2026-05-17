@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Capture WebUI screenshots for documentation.
+"""Capture Web UI screenshots for the documentation.
 
 Requires Playwright:
     pip install playwright && playwright install chromium
 
+Load the demo configuration first (scripts/load_demo.py) so the screenshots
+show a populated display.
+
 Usage:
     python capture_webui.py --host <DEV_IP> --out docs/img/webui/
+
+Produces:
+    01-overview.png        full page, nothing selected
+    02-element-editor.png  full page, an element selected (property form + canvas selection)
+    03-api-tester.png      the built-in API tester block
+    04-canvas-preview.png  the live preview canvas
 """
 import argparse
 import sys
@@ -20,49 +29,42 @@ def capture(host: str, out: Path) -> int:
         browser = p.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
-        page.goto(f"http://{host}/", wait_until="domcontentloaded", timeout=15000)
-        page.wait_for_timeout(800)
+        page.goto(f"http://{host}/", wait_until="domcontentloaded", timeout=20000)
+        page.wait_for_selector("#cv")
+        page.wait_for_timeout(1500)  # let the first /api/display poll arrive
 
-        # 01 — Overview
+        # 01 - Overview, nothing selected
         page.screenshot(path=str(out / "01-overview.png"), full_page=True)
 
-        # 02 — Add dialog (try multiple selectors for the Add button)
-        for sel in [
-            "button:has-text('Add')", "button:has-text('Hinzufügen')",
-            "button:has-text('+')", "#add-btn", "[data-action='add']",
-            "button.add", ".btn-add",
-        ]:
-            btn = page.locator(sel).first
-            if btn.count() > 0:
-                try:
-                    btn.click(timeout=2000)
-                    page.wait_for_timeout(400)
-                    page.screenshot(path=str(out / "02-add-dialog.png"), full_page=True)
-                    page.keyboard.press("Escape")
-                    page.wait_for_timeout(200)
-                except Exception:
-                    pass
-                break
-
-        # 03 — Click first element row to open editor
-        for sel in [".element-row", ".element-item", "li.element", "tr.element", ".elem"]:
-            row = page.locator(sel).first
-            if row.count() > 0:
-                try:
-                    row.click(timeout=2000)
-                    page.wait_for_timeout(400)
-                    page.screenshot(path=str(out / "03-element-editor.png"), full_page=True)
-                except Exception:
-                    pass
-                break
-
-        # 04 — Canvas zoom (clip of the preview canvas)
-        canvas = page.locator("#cv, #preview, canvas").first
-        if canvas.count() > 0:
+        # Select an element so the property form and the element-specific API
+        # tester are populated. Prefer a user element, fall back to the first.
+        selected = False
+        for value in ("demo_temp_value", "demo_battery_bar"):
             try:
-                canvas.screenshot(path=str(out / "04-canvas-preview.png"))
+                page.select_option("#elSelect", value=value)
+                selected = True
+                break
+            except Exception:
+                continue
+        if not selected:
+            try:
+                page.select_option("#elSelect", index=1)
             except Exception:
                 pass
+        page.wait_for_timeout(900)
+
+        # 02 - Element selected: property form + red selection box on the canvas
+        page.screenshot(path=str(out / "02-element-editor.png"), full_page=True)
+
+        # 03 - Built-in API tester (clip of the #apiSection block)
+        api = page.locator("#apiSection")
+        if api.count() > 0:
+            api.screenshot(path=str(out / "03-api-tester.png"))
+
+        # 04 - Live preview canvas (clip of the canvas)
+        canvas = page.locator("#cv")
+        if canvas.count() > 0:
+            canvas.screenshot(path=str(out / "04-canvas-preview.png"))
 
         browser.close()
     print(f"Wrote screenshots to {out}")

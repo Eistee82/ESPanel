@@ -1,0 +1,22 @@
+[
+  { "name": "sys_datetime", "type": "text", "x": 0, "y": 0,
+    "fontSize": "large", "value": "12:34", "format": "%H:%M", "isSystem": true },
+  { "name": "sys_wifi", "type": "wifi_icon", "x": 114, "y": 0,
+    "width": 14, "height": 12, "isSystem": true },
+  { "name": "sys_ip", "type": "text", "x": 0, "y": 22,
+    "fontSize": "tiny", "value": "192.168.4.10", "isSystem": true },
+  { "name": "sys_uptime", "type": "text", "x": 90, "y": 22,
+    "fontSize": "tiny", "value": "2h 15m", "isSystem": true },
+  { "name": "demo_temp_label", "type": "text", "x": 0, "y": 35,
+    "fontSize": "small", "value": "Temp" },
+  { "name": "demo_temp_value", "type": "text", "x": 50, "y": 35,
+    "fontSize": "small", "value": "22.4 °C", "align": "left" },
+  { "name": "demo_humidity_label", "type": "text", "x": 0, "y": 47,
+    "fontSize": "small", "value": "Humid" },
+  { "name": "demo_humidity_value", "type": "text", "x": 50, "y": 47,
+    "fontSize": "small", "value": "65 %" },
+  { "name": "demo_battery_bar", "type": "bar", "x": 0, "y": 58,
+    "width": 60, "height": 5, "value": 0.78 },
+  { "name": "demo_battery_label", "type": "text", "x": 64, "y": 56,
+    "fontSize": "tiny", "value": "BAT 78%" }
+]

@@ -1,0 +1,38 @@
+# PlatformIO
+.pio/
+.vscode/
+.cache/
+
+# Editor / OS
+.idea/
+*.code-workspace
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+
+# Python (Integration tests)
+__pycache__/
+*.pyc
+.pytest_cache/
+test/integration/.venv/
+test/integration/venv/
+
+# Build artefacts (local)
+*.bin
+*.elf
+*.map
+
+# Generated filesystem image
+data/.littlefs.bin
+
+# Claude / Superpowers — NEVER commit
+docs/superpowers/
+.claude/
+CLAUDE.md
+.claude.json
+
+# Local secrets
+secrets.ini
+.env

@@ -257,7 +257,7 @@ Gli elementi di sistema vengono creati automaticamente al primo avvio da
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | In alto a destra; 14×12 px; simbolo RSSI automatico |
 
 Per i dettagli completi sul comportamento, vedere
-[Interfaccia Web — Elementi di sistema](webui.md#7-system-elements).
+[Interfaccia Web — Elementi di sistema](webui.md#7-elementi-di-sistema).
 
 È possibile riposizionare o nascondere qualsiasi elemento di sistema tramite
 `PUT /api/elements/<name>` senza influire sui suoi aggiornamenti automatici

@@ -10,7 +10,7 @@
 4. [Clonage du dépôt](#4-clonage-du-dépôt)
 5. [Compilation du firmware](#5-compilation-du-firmware)
 6. [Flashage du firmware](#6-flashage-du-firmware)
-7. [Flashage du système de fichiers](#7-flashage-du-système-de-fichiers)
+7. [Flashage du système de fichiers](#7-flashage-du-système-de-fichiers-optionnel)
 8. [Premier démarrage — portail captif WiFi](#8-premier-démarrage--portail-captif-wifi)
 9. [Accès à l'interface Web](#9-accès-à-linterface-web)
 10. [Réinitialisation des identifiants WiFi](#10-réinitialisation-des-identifiants-wifi)

@@ -8,17 +8,17 @@
 
 ## Indice
 
-1. [Apertura dell'interfaccia Web](#1-opening-the-web-ui)
-2. [Layout della schermata](#2-screen-layout)
-3. [Canvas di anteprima in tempo reale](#3-live-preview-canvas)
-4. [Aggiunta di un elemento](#4-adding-an-element)
-5. [Selezione e modifica di un elemento](#5-selecting-and-editing-an-element)
-6. [Tipi di elemento](#6-element-types)
-7. [Elementi di sistema](#7-system-elements)
-8. [Finestra di dialogo Impostazioni](#8-settings-dialog)
-9. [Salvataggio, esportazione e importazione](#9-saving-export-and-import)
-10. [Tester API integrato](#10-built-in-api-tester)
-11. [Modalità schermo intero](#11-fullscreen-mode)
+1. [Apertura dell'interfaccia Web](#1-apertura-dellinterfaccia-web)
+2. [Layout della schermata](#2-layout-della-schermata)
+3. [Canvas di anteprima in tempo reale](#3-canvas-di-anteprima-in-tempo-reale)
+4. [Aggiunta di un elemento](#4-aggiunta-di-un-elemento)
+5. [Selezione e modifica di un elemento](#5-selezione-e-modifica-di-un-elemento)
+6. [Tipi di elemento](#6-tipi-di-elemento)
+7. [Elementi di sistema](#7-elementi-di-sistema)
+8. [Finestra di dialogo Impostazioni](#8-finestra-di-dialogo-impostazioni)
+9. [Salvataggio, esportazione e importazione](#9-salvataggio-esportazione-e-importazione)
+10. [Tester API integrato](#10-tester-api-integrato)
+11. [Modalità schermo intero](#11-modalità-schermo-intero)
 
 ---
 
@@ -115,7 +115,7 @@ Il modulo delle proprietà viene quindi visualizzato:
   sinistra.
 - **Sichtbar** (visibile) — deselezionare per nascondere l'elemento senza
   eliminarlo.
-- **Campi specifici del tipo** — vedere la [sezione 6](#6-element-types).
+- **Campi specifici del tipo** — vedere la [sezione 6](#6-tipi-di-elemento).
 - **Loeschen** (elimina) — rimuove l'elemento dopo una richiesta di conferma.
 
 Ogni modifica viene inviata immediatamente come `PUT /api/elements/<name>` e

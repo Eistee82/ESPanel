@@ -20,7 +20,7 @@ directory [`examples/`](../../examples/) del repository.
 1. [ioBroker](#1-iobroker)
 2. [Home Assistant](#2-home-assistant)
 3. [Node-RED](#3-node-red)
-4. [Note sulla persistenza e la frequenza di aggiornamento](#4-notes-on-persistence-and-update-rate)
+4. [Note sulla persistenza e la frequenza di aggiornamento](#4-note-sulla-persistenza-e-la-frequenza-di-aggiornamento)
 
 ---
 

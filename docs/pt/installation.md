@@ -10,7 +10,7 @@
 4. [Clonar o repositório](#4-clonar-o-repositório)
 5. [Compilar o firmware](#5-compilar-o-firmware)
 6. [Gravar o firmware](#6-gravar-o-firmware)
-7. [Gravar o sistema de ficheiros](#7-gravar-o-sistema-de-ficheiros)
+7. [Gravar o sistema de ficheiros](#7-gravar-o-sistema-de-ficheiros-opcional)
 8. [Primeiro arranque — portal cativo WiFi](#8-primeiro-arranque--portal-cativo-wifi)
 9. [Aceder à Interface Web](#9-aceder-à-interface-web)
 10. [Repor as credenciais WiFi](#10-repor-as-credenciais-wifi)

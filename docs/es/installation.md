@@ -10,7 +10,7 @@
 4. [Clonación del repositorio](#4-clonación-del-repositorio)
 5. [Compilación del firmware](#5-compilación-del-firmware)
 6. [Flasheo del firmware](#6-flasheo-del-firmware)
-7. [Flasheo del sistema de archivos](#7-flasheo-del-sistema-de-archivos)
+7. [Flasheo del sistema de archivos](#7-flasheo-del-sistema-de-archivos-opcional)
 8. [Primer arranque — Portal cautivo WiFi](#8-primer-arranque--portal-cautivo-wifi)
 9. [Acceso a la interfaz web](#9-acceso-a-la-interfaz-web)
 10. [Restablecimiento de las credenciales WiFi](#10-restablecimiento-de-las-credenciales-wifi)

@@ -4,18 +4,22 @@
 
 ---
 
-## De browser toont een 404 wanneer ik `http://<ip>/` open
+## De web UI laadt niet / de pagina is leeg
 
-De web UI wordt bediend vanuit de LittleFS-bestandssysteempartitie, die afzonderlijk
-van de firmware geflasht moet worden. Voer het volgende uit:
+De web UI is direct in de firmware ingebed (PROGMEM), dus een geslaagde firmware-flash
+bevat hem altijd — `http://<ip>/` geeft nooit een `404` terug.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+Als de pagina helemaal niet laadt:
 
-Dit moet ten minste eenmaal worden gedaan na de eerste keer klonen, en opnieuw telkens
-wanneer u een bestand onder `data/` wijzigt. Een gewone firmware-update (`-t upload`)
-raakt de bestandssysteempartitie niet.
+1. Bevestig dat het apparaat op uw netwerk staat — het IP-adres is zichtbaar op de OLED.
+   Ping het.
+2. Zorg dat u `http://` gebruikt en niet `https://` — de firmware gebruikt uitsluitend
+   gewoon HTTP.
+3. Sommige browsers bewaren een oude pagina in de cache. Laad opnieuw met een cache-bypass
+   (Ctrl+F5).
+
+Als de pagina laadt maar het livepreviewcanvas zwart blijft, is het weergavesubsysteem
+van de firmware mogelijk niet geïnitialiseerd — schakel het apparaat uit en weer in.
 
 ---
 

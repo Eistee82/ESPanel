@@ -64,11 +64,11 @@ curl http://192.168.1.42/api/info
 ```json
 {
   "version": "1.0.0",
-  "buildDate": "2025-04-20",
+  "buildDate": "Apr 26 2026 11:47:52",
   "board": "ttgo-lora32",
   "width": 128,
   "height": 64,
-  "displayDriver": "SSD1306",
+  "displayDriver": "ssd1306",
   "bufferSize": 1024
 }
 ```
@@ -76,11 +76,11 @@ curl http://192.168.1.42/api/info
 | Veld | Type | Beschrijving |
 |---|---|---|
 | `version` | string | Firmwareversie uit `version.h` |
-| `buildDate` | string | Builddatum uit `version.h` |
+| `buildDate` | string | Buildtijdstempel uit `version.h` (compiler `__DATE__ __TIME__`) |
 | `board` | string | PlatformIO env-naam, ingesteld via de buildflag `FIRMWARE_BOARD` |
 | `width` | number | Schermbreedte in pixels |
 | `height` | number | Schermhoogte in pixels |
-| `displayDriver` | string | U8g2-stuurprogrammanaam (bijv. `SSD1306`, `SH1106`, `PCD8544`) |
+| `displayDriver` | string | U8g2-stuurprogrammanaam, kleine letters (bijv. `ssd1306`, `sh1106`, `pcd8544`) |
 | `bufferSize` | number | Ruwe framebuffergrootte in bytes (`breedte × hoogte / 8`) |
 
 ---
@@ -404,9 +404,9 @@ img.save("display.png")
 **URL:** `ws://<ip>/ws`
 
 Het WebSocket-eindpunt accepteert JSON-gecodeerde berichten om elementwaarden en
--eigenschappen bij te werken. Hetzelfde eindpunt wordt door de web UI gebruikt voor
-live canvas-updates (de firmware pusht framebuffergegevens naar alle verbonden clients
-bij elke rendercyclus).
+-eigenschappen bij te werken. Het is bedoeld voor externe integraties die een lagere
+latentie nodig hebben dan de REST API. De web UI zelf gebruikt het WebSocket-eindpunt
+**niet** — die raadpleegt `GET /api/display` in plaats daarvan.
 
 ### Berichtformaat (client → apparaat)
 
@@ -487,116 +487,9 @@ ws_app.run_forever()
 
 ## 13. Integratievoorbeelden
 
-### ioBroker
+Externe systemen sturen waarden naar het scherm door `POST /api/value/<name>` (of het
+WebSocket-eindpunt) aan te roepen telkens wanneer een bronwaarde verandert.
 
-De repositoryroot bevat `iobroker_example.ts` — een kant-en-klaar ioBroker
-TypeScript-script dat datapuntwaarden koppelt aan elementupdates via
-`POST /api/value/<name>`. Open het in uw ioBroker **Script Engine** (TypeScript-modus)
-en pas het IP-adres en de datapunt-ID's aan uw installatie aan.
-
-Het script demonstreert:
-- Het lezen van een sensordatapunt bij wijziging en het pushen van de opgemaakte waarde via REST.
-- Het bijwerken van het vulniveau van een bar-element proportioneel aan een numeriek bereik.
-- Het periodiek aanroepen van `POST /api/save` om de laatst bekende waarden te bewaren.
-
-### Home Assistant
-
-**Een waarde naar het scherm pushen:**
-
-```yaml
-# configuration.yaml
-rest_command:
-  display_temp:
-    url: "http://192.168.1.42/api/value/temp"
-    method: POST
-    content_type: "application/json"
-    payload: '{"value":"{{ states(''sensor.living_room_temperature'') }} °C"}'
-```
-
-Roep `service: rest_command.display_temp` aan vanuit een automatisering telkens wanneer
-de temperatuursensor wijzigt.
-
-**De firmwareinfo als sensor uitlezen:**
-
-```yaml
-sensor:
-  - platform: rest
-    name: ESP Display Firmware
-    resource: http://192.168.1.42/api/info
-    value_template: "{{ value_json.version }}"
-    json_attributes:
-      - board
-      - displayDriver
-      - width
-      - height
-```
-
-### Node-RED
-
-Een minimale Node-RED-flow voor live scherm-updates:
-
-1. **MQTT-In** (of **Inject**)-knoop — activeert wanneer een sensorwaarde binnenkomt.
-2. **Function**-knoop — formatteert de payload:
-   ```javascript
-   msg.payload = JSON.stringify({ value: msg.payload + " °C" });
-   msg.headers = { "Content-Type": "application/json" };
-   return msg;
-   ```
-3. **HTTP-Request**-knoop — methode `POST`, URL
-   `http://192.168.1.42/api/value/temp`.
-
-Voor WebSocket-integratie vervangt u de HTTP-Request-knoop door een
-**WebSocket-Out**-knoop die wijst naar `ws://192.168.1.42/ws` en omsluit u de payload
-met de elementnaam:
-
-```javascript
-msg.payload = JSON.stringify({ name: "temp", value: msg.payload + " °C" });
-return msg;
-```
-
-### Python
-
-Volledig voorbeeld met `requests` voor REST en `websocket-client` voor WebSocket:
-
-```python
-import requests
-import json
-import time
-import websocket
-
-BASE = "http://192.168.1.42"
-
-# ── REST: een element aanmaken ───────────────────────────────────────────────
-resp = requests.post(f"{BASE}/api/elements", json={
-    "name": "humidity",
-    "type": "text",
-    "x": 0,
-    "y": 50,
-    "fontSize": "small",
-    "value": "--"
-})
-print(resp.status_code, resp.json())  # 201 of 409 als het al bestaat
-
-# ── REST: een waarde bijwerken ────────────────────────────────────────────────
-for i in range(5):
-    humidity = 40 + i * 3
-    r = requests.post(f"{BASE}/api/value/humidity",
-                      json={"value": f"{humidity} %"})
-    print(r.json())
-    time.sleep(1)
-
-# ── REST: opslaan naar flash ──────────────────────────────────────────────────
-requests.post(f"{BASE}/api/save")
-
-# ── WebSocket: updates met hoge frequentie ────────────────────────────────────
-def on_open(ws):
-    for i in range(10):
-        ws.send(json.dumps({"name": "humidity", "value": f"{40 + i} %"}))
-        time.sleep(0.5)
-    ws.close()
-
-websocket.WebSocketApp(
-    f"ws://192.168.1.42/ws",
-    on_open=on_open,
-).run_forever()
-```
+Voor volledige, kopieerklare walkthroughs voor **ioBroker**, **Home Assistant** en
+**Node-RED** — inclusief kant-en-klare bestanden — zie de aparte
+[Integratiegids](integration.md).

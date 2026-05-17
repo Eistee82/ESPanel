@@ -48,16 +48,18 @@ bitmaplettertypen van U8g2.
 
 ### Lettergroottes
 
-| `fontSize`-waarde | Benaderde pixelhoogte | Typisch gebruik |
-|---|---|---|
-| `"tiny"` | ~5 px | Compacte statusregels, labels |
-| `"small"` | ~8 px | Standaard; past 8 rijen op een 64 px hoog scherm |
-| `"medium"` | ~12 px | Leesbare waarden |
-| `"large"` | ~16 px | Prominente metingen |
-| `"xlarge"` | ~24 px | Één grote waarde (bijv. temperatuur) |
+Elke `fontSize` selecteert een vast U8g2-bitmaplettertype dat in de firmware is ingebouwd:
 
-Exacte pixelhoogtes zijn afhankelijk van het U8g2-lettertype geselecteerd voor elke
-groottecategorie in de firmware. Tekenbreedte is proportioneel aan de tekenglyph.
+| `fontSize` | U8g2-lettertype | Celgrootte | Typisch gebruik |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Compacte statusregels, labels |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Standaard; past ~6 rijen op een 64 px hoog scherm |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Leesbare waarden |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Prominente metingen |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px hoog | Één grote waarde (bijv. temperatuur) |
+
+De lettertypen `tiny`–`large` zijn vaste breedte — de naam codeert de celgrootte in pixels;
+`xlarge` gebruikt het grote weergavelettertype `logisoso32`.
 
 ### JSON-voorbeeld
 
@@ -248,7 +250,7 @@ door `ensureSystemElements()`. Hun standaardposities en -eigenschappen:
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Datum/tijd via NTP; opmaak `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Rechtsboven; 14×12 px; automatische RSSI-glyph |
 
-Voor volledige gedragsdetails, zie [Web UI — Systeemelementen](webui.md#8-systeemelementen).
+Voor volledige gedragsdetails, zie [Web UI — Systeemelementen](webui.md#7-systeemelementen).
 
 U kunt elk systeemelement herpositioneren of verbergen via `PUT /api/elements/<name>`
 zonder de automatische waarde-updates te beïnvloeden. Om `sys_ip` bijvoorbeeld naar

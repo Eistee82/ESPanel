@@ -145,17 +145,26 @@ aanwezig is: houd de **BOOT**-knop ingedrukt, druk kort op **RST** en laat vervo
 
 ## 7. Het bestandssysteem flashen
 
-De web UI (`data/www/index.html`) wordt bediend vanuit de LittleFS-partitie. U moet
-de bestandssysteemimage afzonderlijk flashen — anders ontvangt de browser een `404` bij
-het openen van `http://<ip>/`.
+De web UI is **geen** afzonderlijk bestand op het apparaat — hij wordt gecomprimeerd en
+direct in de firmware ingebed (PROGMEM) door `scripts/gen_html_content.py` tijdens het
+bouwen. Een normale firmware-flash (`-t upload`) bevat daardoor al de volledige web UI, en
+`http://<ip>/` geeft nooit een `404` terug.
+
+De LittleFS-partitie wordt uitsluitend gebruikt om de elementconfiguratie (`/config.json`)
+op te slaan. Op ESP32 / ESP32-S3 / ESP32-C3 formatteert de firmware deze partitie
+automatisch bij de eerste opstart (`LittleFS.begin(true)`) — er is geen actie vereist.
+
+Op **ESP8266**-boards wordt LittleFS niet automatisch geformatteerd. Het eenmalig flashen
+van een bestandssysteemimage zorgt ervoor dat de configuratie al vanaf de allereerste
+opstart kan worden opgeslagen:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Deze stap is eenmalig vereist na de eerste keer klonen en opnieuw telkens wanneer u
-een bestand onder `data/` wijzigt. Normale firmware-updates (`-t upload`) wissen de
-bestandssysteempartitie niet.
+Dit is de enige situatie waarin `uploadfs` vereist is. De inhoud van de map `data/` zijn
+alleen bronbestanden voor het bouwen en worden niet door de firmware gelezen tijdens
+uitvoering.
 
 ---
 
@@ -174,6 +183,8 @@ een access-point-modus en start een captive portal:
    tik op **Save**.
 6. Het apparaat start opnieuw op en maakt verbinding met uw WiFi-netwerk.
 7. De OLED toont het toegewezen IP-adres (bijv. `192.168.1.42`).
+
+![OLED met het IP-adres van het apparaat na de eerste opstart](../img/display/heltec-default.png)
 
 ---
 

@@ -4,18 +4,19 @@
 
 ---
 
-## El navegador muestra un error 404 al abrir `http://<ip>/`
+## La interfaz web no carga / la página está en blanco
 
-La interfaz web se sirve desde la partición del sistema de archivos LittleFS, que debe
-flashearse por separado del firmware. Ejecute:
+La interfaz web está incorporada directamente en el firmware (PROGMEM), por lo que un flasheo
+del firmware exitoso siempre la incluye — `http://<ip>/` nunca devuelve un `404`.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+Si la página no carga en absoluto:
 
-Esto debe hacerse al menos una vez después de la clonación inicial, y de nuevo cada vez que
-modifique cualquier archivo dentro de `data/`. Una actualización normal del firmware (`-t upload`) no
-toca la partición del sistema de archivos.
+1. Confirme que el dispositivo está en su red — su IP se muestra en la pantalla OLED. Haga ping.
+2. Asegúrese de usar `http://` y no `https://` — el firmware sirve solo HTTP sin cifrar.
+3. Algunos navegadores almacenan en caché una página antigua. Recargue con una omisión de caché (Ctrl+F5).
+
+Si la página carga pero el lienzo de vista previa permanece negro, es posible que el subsistema
+de pantalla del firmware no se haya inicializado — apague y encienda el dispositivo.
 
 ---
 

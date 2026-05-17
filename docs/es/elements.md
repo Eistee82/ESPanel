@@ -48,16 +48,18 @@ integradas de U8g2.
 
 ### Tamaños de fuente
 
-| Valor de `fontSize` | Altura aproximada en píxeles | Uso típico |
-|---|---|---|
-| `"tiny"` | ~5 px | Líneas de estado densas, etiquetas |
-| `"small"` | ~8 px | Predeterminado; cabe en 8 filas en una pantalla de 64 px de alto |
-| `"medium"` | ~12 px | Valores legibles |
-| `"large"` | ~16 px | Lecturas destacadas |
-| `"xlarge"` | ~24 px | Valor único grande (p. ej. temperatura) |
+Cada `fontSize` selecciona una fuente de mapa de bits U8g2 fija incorporada en el firmware:
 
-Las alturas exactas en píxeles dependen de la fuente U8g2 seleccionada para cada nivel de tamaño en el
-firmware. El ancho del carácter es proporcional al glifo del carácter.
+| `fontSize` | Fuente U8g2 | Tamaño de celda | Uso típico |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Líneas de estado densas, etiquetas |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Predeterminado; cabe en ~6 filas en una pantalla de 64 px |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Valores legibles |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Lecturas destacadas |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px de alto | Valor único grande (p. ej. temperatura) |
+
+Las fuentes de `tiny` a `large` son de ancho fijo — el nombre codifica el tamaño de celda en
+píxeles; `xlarge` usa la fuente de pantalla grande `logisoso32`.
 
 ### Ejemplo JSON
 
@@ -248,7 +250,7 @@ Los elementos del sistema se crean automáticamente en el primer arranque por
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Fecha/hora mediante NTP; formato `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Arriba a la derecha; 14×12 px; glifo RSSI automático |
 
-Para obtener detalles completos del comportamiento, consulte [Interfaz web — Elementos del sistema](webui.md#8-elementos-del-sistema).
+Para obtener detalles completos del comportamiento, consulte [Interfaz web — Elementos del sistema](webui.md#7-elementos-del-sistema).
 
 Puede reposicionar u ocultar cualquier elemento del sistema mediante `PUT /api/elements/<name>`
 sin afectar a sus actualizaciones de valor automáticas. Por ejemplo, para mover `sys_ip`

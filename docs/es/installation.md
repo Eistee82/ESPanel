@@ -143,19 +143,29 @@ automáticamente una vez que el chip está en modo de descarga.
 
 ---
 
-## 7. Flasheo del sistema de archivos
+## 7. Flasheo del sistema de archivos (opcional)
 
-La interfaz web (`data/www/index.html`) se sirve desde la partición LittleFS. Debe
-flashear la imagen del sistema de archivos por separado — de lo contrario, el navegador recibe un error
-`404` al abrir `http://<ip>/`.
+La interfaz web **no** es un archivo separado en el dispositivo — está comprimida e
+incorporada directamente en el firmware (PROGMEM) por `scripts/gen_html_content.py`
+en el momento de la compilación. Un flasheo normal del firmware (`-t upload`) ya incluye
+la interfaz web completa, y abrir `http://<ip>/` nunca devuelve un `404`.
+
+La partición LittleFS se usa únicamente para almacenar la configuración de elementos
+(`/config.json`). En ESP32 / ESP32-S3 / ESP32-C3 el firmware formatea esta partición
+automáticamente en el primer arranque (`LittleFS.begin(true)`) — no se requiere ninguna
+acción.
+
+En las placas **ESP8266** LittleFS no se formatea automáticamente. Flashear una imagen del
+sistema de archivos una vez garantiza que la configuración se pueda guardar desde el primer
+arranque:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Este paso es necesario una vez después de la clonación inicial y de nuevo cada vez que modifique
-cualquier archivo dentro de `data/`. Las actualizaciones normales del firmware (`-t upload`) no borran la
-partición del sistema de archivos.
+Esta es la única situación en la que se requiere `uploadfs`. El contenido del directorio
+`data/` son fuentes de tiempo de compilación únicamente y el firmware no los lee en tiempo
+de ejecución.
 
 ---
 

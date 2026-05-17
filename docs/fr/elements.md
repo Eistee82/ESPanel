@@ -48,16 +48,18 @@ intégrées de U8g2.
 
 ### Tailles de police
 
-| Valeur `fontSize` | Hauteur approximative en pixels | Utilisation typique |
-|---|---|---|
-| `"tiny"` | ~5 px | Lignes de statut denses, étiquettes |
-| `"small"` | ~8 px | Par défaut ; 8 lignes tiennent sur un affichage de 64 px de hauteur |
-| `"medium"` | ~12 px | Valeurs lisibles |
-| `"large"` | ~16 px | Lectures prominentes |
-| `"xlarge"` | ~24 px | Valeur unique importante (p. ex. température) |
+Chaque valeur de `fontSize` sélectionne une police bitmap U8g2 fixe intégrée dans le firmware :
 
-Les hauteurs exactes en pixels dépendent de la police U8g2 sélectionnée pour chaque niveau de
-taille dans le firmware. La largeur des caractères est proportionnelle au glyphe du caractère.
+| `fontSize` | Police U8g2 | Taille de cellule | Utilisation typique |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Lignes de statut denses, étiquettes |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Par défaut ; environ 6 lignes sur un affichage de 64 px |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Valeurs lisibles |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Lectures prominentes |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px de hauteur | Valeur unique importante (p. ex. température) |
+
+Les polices `tiny` à `large` sont à largeur fixe — le nom encode la taille de cellule en
+pixels ; `xlarge` utilise la grande police d'affichage `logisoso32`.
 
 ### Exemple JSON
 
@@ -248,7 +250,7 @@ Les éléments système sont créés automatiquement au premier démarrage par
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Date/heure via NTP ; format `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | En haut à droite ; 14×12 px ; glyphe RSSI automatique |
 
-Pour les détails complets du comportement, voir [Interface Web — Éléments système](webui.md#8-éléments-système).
+Pour les détails complets du comportement, voir [Interface Web — Éléments système](webui.md#7-éléments-système).
 
 Vous pouvez repositionner ou masquer n'importe quel élément système via `PUT /api/elements/<name>`
 sans affecter ses mises à jour de valeurs automatiques. Par exemple, pour déplacer `sys_ip`

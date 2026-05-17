@@ -142,19 +142,28 @@ Le téléchargement démarre automatiquement une fois que la puce est en mode t�
 
 ---
 
-## 7. Flashage du système de fichiers
+## 7. Flashage du système de fichiers (optionnel)
 
-L'interface web (`data/www/index.html`) est servie depuis la partition LittleFS. Vous
-devez flasher l'image du système de fichiers séparément — sinon le navigateur reçoit une
-erreur `404` lors de l'ouverture de `http://<ip>/`.
+L'interface web n'est **pas** un fichier séparé sur l'appareil — elle est compressée et
+intégrée directement dans le firmware (PROGMEM) par `scripts/gen_html_content.py`
+au moment de la compilation. Un flashage normal du firmware (`-t upload`) inclut donc déjà
+l'interface web complète, et l'ouverture de `http://<ip>/` ne retourne jamais d'erreur `404`.
+
+La partition LittleFS est utilisée uniquement pour stocker la configuration des éléments
+(`/config.json`). Sur ESP32 / ESP32-S3 / ESP32-C3, le firmware formate automatiquement cette
+partition au premier démarrage (`LittleFS.begin(true)`) — aucune action n'est nécessaire.
+
+Sur les cartes **ESP8266**, LittleFS n'est pas formaté automatiquement. Flasher une image
+du système de fichiers une fois garantit que la configuration peut être sauvegardée dès le
+premier démarrage :
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Cette étape est requise une fois après le clonage initial et à nouveau chaque fois que vous modifiez
-un fichier sous `data/`. Les mises à jour normales du firmware (`-t upload`) n'effacent pas la
-partition du système de fichiers.
+C'est la seule situation dans laquelle `uploadfs` est nécessaire. Le contenu du répertoire
+`data/` est uniquement une source au moment de la compilation et n'est pas lu par le firmware
+à l'exécution.
 
 ---
 
@@ -173,6 +182,8 @@ un portail captif :
    appuyez sur **Save**.
 6. L'appareil redémarre et rejoint votre réseau WiFi.
 7. L'OLED affiche l'adresse IP attribuée (p. ex. `192.168.1.42`).
+
+![OLED affichant l'adresse IP de l'appareil après le premier démarrage](../img/display/heltec-default.png)
 
 ---
 

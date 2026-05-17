@@ -4,18 +4,21 @@
 
 ---
 
-## Le navigateur affiche une erreur 404 lorsque j'ouvre `http://<ip>/`
+## L'interface web ne se charge pas / la page est vierge
 
-L'interface web est servie depuis la partition du système de fichiers LittleFS, qui doit être
-flashée séparément du firmware. Exécutez :
+L'interface web est intégrée directement dans le firmware (PROGMEM), de sorte qu'un flashage
+réussi du firmware l'inclut toujours — `http://<ip>/` ne retourne jamais d'erreur `404`.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+Si la page ne se charge pas du tout :
 
-Cette opération doit être effectuée au moins une fois après le clonage initial, et à nouveau chaque
-fois que vous modifiez un fichier sous `data/`. Une mise à jour normale du firmware (`-t upload`)
-ne touche pas la partition du système de fichiers.
+1. Confirmez que l'appareil est sur votre réseau — son IP est affichée sur l'OLED. Pingez-le.
+2. Assurez-vous d'utiliser `http://` et non `https://` — le firmware sert uniquement en HTTP
+   simple.
+3. Certains navigateurs mettent en cache une ancienne page. Rechargez avec un contournement
+   du cache (Ctrl+F5).
+
+Si la page se charge mais que le canevas d'aperçu en direct reste noir, le sous-système
+d'affichage du firmware peut ne pas s'être initialisé — éteignez et rallumez l'appareil.
 
 ---
 

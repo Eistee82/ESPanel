@@ -64,11 +64,11 @@ curl http://192.168.1.42/api/info
 ```json
 {
   "version": "1.0.0",
-  "buildDate": "2025-04-20",
+  "buildDate": "Apr 26 2026 11:47:52",
   "board": "ttgo-lora32",
   "width": 128,
   "height": 64,
-  "displayDriver": "SSD1306",
+  "displayDriver": "ssd1306",
   "bufferSize": 1024
 }
 ```
@@ -76,11 +76,11 @@ curl http://192.168.1.42/api/info
 | Field | Type | Description |
 |---|---|---|
 | `version` | string | Firmware version from `version.h` |
-| `buildDate` | string | Build date from `version.h` |
+| `buildDate` | string | Build timestamp from `version.h` (compiler `__DATE__ __TIME__`) |
 | `board` | string | PlatformIO env name, set by `FIRMWARE_BOARD` build flag |
 | `width` | number | Display width in pixels |
 | `height` | number | Display height in pixels |
-| `displayDriver` | string | U8g2 driver name (e.g. `SSD1306`, `SH1106`, `PCD8544`) |
+| `displayDriver` | string | U8g2 driver name, lowercase (e.g. `ssd1306`, `sh1106`, `pcd8544`) |
 | `bufferSize` | number | Raw framebuffer size in bytes (`width × height / 8`) |
 
 ---

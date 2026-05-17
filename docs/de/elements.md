@@ -49,17 +49,18 @@ Monochrom-Bitmap-Schriftarten aus U8g2.
 
 ### Schriftgrößen
 
-| `fontSize`-Wert | Ungefähre Pixelhöhe | Typische Verwendung |
-|---|---|---|
-| `"tiny"` | ~5 px | Dichte Statuszeilen, Beschriftungen |
-| `"small"` | ~8 px | Standard; 8 Zeilen auf einem 64 px hohen Display |
-| `"medium"` | ~12 px | Gut lesbare Werte |
-| `"large"` | ~16 px | Hervorgehobene Messwerte |
-| `"xlarge"` | ~24 px | Einzelner großer Wert (z. B. Temperatur) |
+Jede `fontSize`-Angabe wählt eine fest eingebaute U8g2-Bitmap-Schriftart aus:
 
-Die genauen Pixelhöhen hängen von der U8g2-Schriftart ab, die für jede
-Größenstufe in der Firmware ausgewählt wurde. Die Zeichenbreite ist proportional
-zur Glyphe des jeweiligen Zeichens.
+| `fontSize` | U8g2-Schriftart | Zellgröße | Typische Verwendung |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Dichte Statuszeilen, Beschriftungen |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Standard; ca. 6 Zeilen auf einem 64 px hohen Display |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Gut lesbare Werte |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Hervorgehobene Messwerte |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px hoch | Einzelner großer Wert (z. B. Temperatur) |
+
+Die Schriftarten `tiny` bis `large` sind zeichenbreitenfest — der Name kodiert
+die Zellgröße in Pixeln; `xlarge` verwendet die große `logisoso32`-Displayschriftart.
 
 ### JSON-Beispiel
 
@@ -252,7 +253,7 @@ durch `ensureSystemElements()` sichergestellt. Ihre Standardpositionen und
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Oben rechts; 14×12 px; automatische RSSI-Glyphe |
 
 Ausführliche Verhaltensdetails finden Sie unter
-[Web-Oberfläche — System-Elemente](webui.md#8-system-elemente).
+[Web-Oberfläche — System-Elemente](webui.md#7-system-elemente).
 
 Sie können jedes System-Element über `PUT /api/elements/<name>` verschieben
 oder ausblenden, ohne dessen automatische Wertaktualisierungen zu beeinträchtigen.

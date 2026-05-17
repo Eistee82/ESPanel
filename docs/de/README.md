@@ -8,7 +8,8 @@
 2. [Web-Oberfläche](webui.md) — vollständige Übersicht aller Ansichten und Steuerelemente
 3. [API-Referenz](api.md) — REST- und WebSocket-Protokoll mit Beispielen
 4. [Element-Referenz](elements.md) — alle Eigenschaften jedes Elementtyps
-5. [FAQ / Fehlerbehebung](faq.md)
+5. [Integrationsleitfaden](integration.md) — ioBroker, Home Assistant, Node-RED
+6. [FAQ / Fehlerbehebung](faq.md)
 
 ## Was ist ESP.IoT.Display?
 
@@ -53,7 +54,8 @@ Hauptmerkmale:
 git clone https://github.com/Eistee82/ESP.IoT.Display.git
 cd ESP.IoT.Display
 pio run -e ttgo-lora32 -t upload
-pio run -e ttgo-lora32 -t uploadfs
+# Nur ESP8266-Boards — formatiert LittleFS, damit die Konfiguration erhalten bleibt:
+# pio run -e ttgo-lora32 -t uploadfs
 ```
 
 Nach dem ersten Flash verbinden Sie sich mit dem WLAN-Access-Point `ESP32-Display`

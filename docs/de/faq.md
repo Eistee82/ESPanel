@@ -4,18 +4,24 @@
 
 ---
 
-## Der Browser zeigt eine 404-Fehlermeldung beim Öffnen von `http://<ip>/`
+## Die Web-Oberfläche lädt nicht / die Seite ist leer
 
-Die Web-Oberfläche wird aus der LittleFS-Dateisystem-Partition bereitgestellt,
-die separat von der Firmware geflasht werden muss. Führen Sie folgendes aus:
+Die Web-Oberfläche ist direkt in die Firmware eingebettet (PROGMEM), sodass
+ein erfolgreicher Firmware-Flash sie stets enthält — `http://<ip>/` liefert
+niemals einen `404`.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+Wenn die Seite überhaupt nicht lädt:
 
-Dies muss mindestens einmal nach dem ersten Klonen des Repositorys durchgeführt
-werden und erneut, wenn eine Datei unter `data/` geändert wird. Ein normales
-Firmware-Update (`-t upload`) berührt die Dateisystem-Partition nicht.
+1. Prüfen Sie, ob das Gerät in Ihrem Netzwerk erreichbar ist — die IP-Adresse
+   wird auf dem OLED angezeigt. Pingen Sie es an.
+2. Stellen Sie sicher, dass Sie `http://` und nicht `https://` verwenden —
+   die Firmware verwendet ausschließlich reines HTTP.
+3. Manche Browser cachen eine alte Seite. Laden Sie sie mit einem
+   Cache-Bypass neu (Strg+F5).
+
+Wenn die Seite lädt, der Live-Vorschau-Canvas aber schwarz bleibt, wurde das
+Display-Subsystem der Firmware möglicherweise nicht initialisiert — starten Sie
+das Gerät neu (Stromtrennung).
 
 ---
 

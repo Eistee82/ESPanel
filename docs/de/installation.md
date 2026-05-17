@@ -146,18 +146,28 @@ automatisch, sobald sich der Chip im Download-Modus befindet.
 
 ## 7. Dateisystem flashen
 
-Die Web-Oberfläche (`data/www/index.html`) wird aus der LittleFS-Partition
-bereitgestellt. Das Dateisystem-Image muss separat vom Firmware-Image geflasht
-werden — andernfalls liefert der Browser beim Öffnen von `http://<ip>/` einen
-`404`-Fehler.
+Die Web-Oberfläche ist **keine** separate Datei auf dem Gerät — sie wird durch
+`scripts/gen_html_content.py` komprimiert und direkt zur Build-Zeit in die
+Firmware (PROGMEM) eingebettet. Ein normaler Firmware-Flash (`-t upload`)
+enthält daher bereits die vollständige Web-Oberfläche, und das Öffnen von
+`http://<ip>/` liefert niemals einen `404`.
+
+Die LittleFS-Partition wird ausschließlich zum Speichern der
+Element-Konfiguration (`/config.json`) verwendet. Auf ESP32 / ESP32-S3 /
+ESP32-C3 formatiert die Firmware diese Partition automatisch beim ersten Start
+(`LittleFS.begin(true)`) — kein manueller Schritt ist erforderlich.
+
+Auf **ESP8266**-Boards wird LittleFS nicht automatisch formatiert. Das einmalige
+Flashen eines Dateisystem-Images stellt sicher, dass die Konfiguration bereits
+beim allerersten Start gespeichert werden kann:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Dieser Schritt ist einmalig nach dem ersten Klonen des Repositorys erforderlich
-und erneut, wenn eine Datei unter `data/` geändert wird. Normale
-Firmware-Updates (`-t upload`) löschen die Dateisystem-Partition nicht.
+Dies ist die einzige Situation, in der `uploadfs` erforderlich ist. Der Inhalt
+des Verzeichnisses `data/` ist ausschließlich Build-Zeit-Quellmaterial und wird
+von der Firmware zur Laufzeit nicht eingelesen.
 
 ---
 
@@ -176,6 +186,8 @@ Es wechselt in den Access-Point-Modus und startet ein Captive-Portal:
    ein und tippen Sie auf **Save**.
 6. Das Gerät startet neu und verbindet sich mit Ihrem WLAN-Netzwerk.
 7. Das OLED zeigt die zugewiesene IP-Adresse an (z. B. `192.168.1.42`).
+
+![OLED mit der Geräte-IP nach dem ersten Start](../img/display/heltec-default.png)
 
 ---
 

@@ -65,11 +65,11 @@ curl http://192.168.1.42/api/info
 ```json
 {
   "version": "1.0.0",
-  "buildDate": "2025-04-20",
+  "buildDate": "Apr 26 2026 11:47:52",
   "board": "ttgo-lora32",
   "width": 128,
   "height": 64,
-  "displayDriver": "SSD1306",
+  "displayDriver": "ssd1306",
   "bufferSize": 1024
 }
 ```
@@ -77,11 +77,11 @@ curl http://192.168.1.42/api/info
 | Campo | Tipo | Descrizione |
 |---|---|---|
 | `version` | string | Versione del firmware da `version.h` |
-| `buildDate` | string | Data di compilazione da `version.h` |
+| `buildDate` | string | Timestamp di compilazione da `version.h` (compilatore `__DATE__ __TIME__`) |
 | `board` | string | Nome dell'env PlatformIO, impostato dal flag di compilazione `FIRMWARE_BOARD` |
 | `width` | number | Larghezza del display in pixel |
 | `height` | number | Altezza del display in pixel |
-| `displayDriver` | string | Nome del driver U8g2 (ad es. `SSD1306`, `SH1106`, `PCD8544`) |
+| `displayDriver` | string | Nome del driver U8g2 in minuscolo (ad es. `ssd1306`, `sh1106`, `pcd8544`) |
 | `bufferSize` | number | Dimensione del framebuffer grezzo in byte (`larghezza × altezza / 8`) |
 
 ---
@@ -416,10 +416,10 @@ img.save("display.png")
 **URL:** `ws://<ip>/ws`
 
 L'endpoint WebSocket accetta messaggi codificati in JSON per aggiornare i
-valori e le proprietà degli elementi. Lo stesso endpoint viene utilizzato
-dall'interfaccia web per gli aggiornamenti in tempo reale del canvas (il
-firmware invia i dati del framebuffer a tutti i client connessi ad ogni ciclo
-di rendering).
+valori e le proprietà degli elementi. È pensato per le integrazioni esterne
+che necessitano di una latenza inferiore rispetto all'API REST. L'interfaccia
+web stessa **non** utilizza il WebSocket — esegue invece il polling di
+`GET /api/display`.
 
 ### Formato del messaggio (client → dispositivo)
 
@@ -501,120 +501,9 @@ ws_app.run_forever()
 
 ## 13. Ricette di integrazione
 
-### ioBroker
+I sistemi esterni inviano valori al display chiamando `POST /api/value/<name>`
+(o l'endpoint WebSocket) ogni volta che un valore sorgente cambia.
 
-La radice del repository contiene `iobroker_example.ts` — uno script
-TypeScript ioBroker pronto all'uso che mappa i valori dei data-point agli
-aggiornamenti degli elementi tramite `POST /api/value/<name>`. Aprirlo nel
-proprio **Script Engine** ioBroker (modalità TypeScript) e adattare l'indirizzo
-IP e gli ID dei data-point alla propria installazione.
-
-Lo script dimostra:
-- Lettura di un data-point di sensore al cambiamento e invio del valore
-  formattato tramite REST.
-- Aggiornamento del livello di riempimento di un elemento barra proporzionale
-  a un intervallo numerico.
-- Chiamata periodica di `POST /api/save` per persistere gli ultimi valori noti.
-
-### Home Assistant
-
-**Inviare un valore al display:**
-
-```yaml
-# configuration.yaml
-rest_command:
-  display_temp:
-    url: "http://192.168.1.42/api/value/temp"
-    method: POST
-    content_type: "application/json"
-    payload: '{"value":"{{ states(''sensor.living_room_temperature'') }} °C"}'
-```
-
-Chiamare `service: rest_command.display_temp` da un'automazione ogni volta
-che il sensore di temperatura cambia.
-
-**Leggere le informazioni del firmware come sensore:**
-
-```yaml
-sensor:
-  - platform: rest
-    name: ESP Display Firmware
-    resource: http://192.168.1.42/api/info
-    value_template: "{{ value_json.version }}"
-    json_attributes:
-      - board
-      - displayDriver
-      - width
-      - height
-```
-
-### Node-RED
-
-Un flusso Node-RED minimale per aggiornamenti in tempo reale del display:
-
-1. Nodo **MQTT-In** (o **Inject**) — si attiva quando arriva un valore di
-   sensore.
-2. Nodo **Function** — formatta il payload:
-   ```javascript
-   msg.payload = JSON.stringify({ value: msg.payload + " °C" });
-   msg.headers = { "Content-Type": "application/json" };
-   return msg;
-   ```
-3. Nodo **HTTP-Request** — metodo `POST`, URL
-   `http://192.168.1.42/api/value/temp`.
-
-Per l'integrazione WebSocket, sostituire il nodo HTTP-Request con un nodo
-**WebSocket-Out** puntato a `ws://192.168.1.42/ws` e racchiudere il payload
-con il nome dell'elemento:
-
-```javascript
-msg.payload = JSON.stringify({ name: "temp", value: msg.payload + " °C" });
-return msg;
-```
-
-### Python
-
-Esempio completo con `requests` per REST e `websocket-client` per WebSocket:
-
-```python
-import requests
-import json
-import time
-import websocket
-
-BASE = "http://192.168.1.42"
-
-# ── REST: create an element ──────────────────────────────────────────────────
-resp = requests.post(f"{BASE}/api/elements", json={
-    "name": "humidity",
-    "type": "text",
-    "x": 0,
-    "y": 50,
-    "fontSize": "small",
-    "value": "--"
-})
-print(resp.status_code, resp.json())  # 201 or 409 if already exists
-
-# ── REST: update a value ──────────────────────────────────────────────────────
-for i in range(5):
-    humidity = 40 + i * 3
-    r = requests.post(f"{BASE}/api/value/humidity",
-                      json={"value": f"{humidity} %"})
-    print(r.json())
-    time.sleep(1)
-
-# ── REST: save to flash ───────────────────────────────────────────────────────
-requests.post(f"{BASE}/api/save")
-
-# ── WebSocket: high-frequency updates ────────────────────────────────────────
-def on_open(ws):
-    for i in range(10):
-        ws.send(json.dumps({"name": "humidity", "value": f"{40 + i} %"}))
-        time.sleep(0.5)
-    ws.close()
-
-websocket.WebSocketApp(
-    f"ws://192.168.1.42/ws",
-    on_open=on_open,
-).run_forever()
-```
+Per procedure complete e pronte all'uso per **ioBroker**, **Home Assistant** e
+**Node-RED** — inclusi file già pronti — vedere la
+[Guida all'integrazione](integration.md) dedicata.

@@ -49,17 +49,19 @@ monocromatici integrati di U8g2.
 
 ### Dimensioni dei font
 
-| Valore `fontSize` | Altezza approssimativa in pixel | Uso tipico |
-|---|---|---|
-| `"tiny"` | ~5 px | Righe di stato dense, etichette |
-| `"small"` | ~8 px | Predefinito; si adattano 8 righe su un display alto 64 px |
-| `"medium"` | ~12 px | Valori leggibili |
-| `"large"` | ~16 px | Letture in evidenza |
-| `"xlarge"` | ~24 px | Singolo valore grande (ad es. temperatura) |
+Ogni `fontSize` seleziona un font bitmap U8g2 fisso integrato nel firmware:
 
-Le altezze esatte in pixel dipendono dal font U8g2 selezionato per ciascun
-livello di dimensione nel firmware. La larghezza dei caratteri è proporzionale
-al glifo del carattere.
+| `fontSize` | Font U8g2 | Dimensione cella | Uso tipico |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Righe di stato dense, etichette |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Predefinito; si adattano ~6 righe su un display a 64 px |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Valori leggibili |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Letture in evidenza |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px di altezza | Singolo valore grande (ad es. temperatura) |
+
+I font da `tiny` a `large` sono a larghezza fissa — il nome codifica la
+dimensione della cella in pixel; `xlarge` utilizza il font display di grandi
+dimensioni `logisoso32`.
 
 ### Esempio JSON
 
@@ -255,7 +257,7 @@ Gli elementi di sistema vengono creati automaticamente al primo avvio da
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | In alto a destra; 14×12 px; simbolo RSSI automatico |
 
 Per i dettagli completi sul comportamento, vedere
-[Interfaccia Web — Elementi di sistema](webui.md#8-elementi-di-sistema).
+[Interfaccia Web — Elementi di sistema](webui.md#7-system-elements).
 
 È possibile riposizionare o nascondere qualsiasi elemento di sistema tramite
 `PUT /api/elements/<name>` senza influire sui suoi aggiornamenti automatici

@@ -10,7 +10,7 @@
 4. [Clonazione del repository](#4-clonazione-del-repository)
 5. [Compilazione del firmware](#5-compilazione-del-firmware)
 6. [Flashing del firmware](#6-flashing-del-firmware)
-7. [Flashing del filesystem](#7-flashing-del-filesystem)
+7. [Flashing del filesystem (opzionale)](#7-flashing-del-filesystem-opzionale)
 8. [Primo avvio — captive portal WiFi](#8-primo-avvio--captive-portal-wifi)
 9. [Apertura dell'interfaccia Web](#9-apertura-dellinterfaccia-web)
 10. [Reimpostazione delle credenziali WiFi](#10-reimpostazione-delle-credenziali-wifi)
@@ -147,20 +147,30 @@ appena il chip è in modalità download.
 
 ---
 
-## 7. Flashing del filesystem
+## 7. Flashing del filesystem (opzionale)
 
-L'interfaccia web (`data/www/index.html`) viene servita dalla partizione
-LittleFS. È necessario flashare l'immagine del filesystem separatamente —
-altrimenti il browser riceve un `404` quando si apre `http://<ip>/`.
+L'interfaccia web **non** è un file separato sul dispositivo — è compressa e
+incorporata direttamente nel firmware (PROGMEM) da `scripts/gen_html_content.py`
+al momento della compilazione. Un normale flash del firmware (`-t upload`)
+include quindi già l'interfaccia web completa, e aprendo `http://<ip>/` non si
+riceve mai un `404`.
+
+La partizione LittleFS viene utilizzata solo per memorizzare la configurazione
+degli elementi (`/config.json`). Su ESP32 / ESP32-S3 / ESP32-C3 il firmware
+formatta questa partizione automaticamente al primo avvio (`LittleFS.begin(true)`)
+— non è necessaria alcuna azione.
+
+Sulle schede **ESP8266** LittleFS non viene formattato automaticamente. Flashare
+una volta l'immagine del filesystem garantisce che la configurazione possa essere
+salvata fin dal primo avvio:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Questo passaggio è necessario una volta dopo la clonazione iniziale e
-nuovamente ogni volta che si modifica un file in `data/`. I normali
-aggiornamenti del firmware (`-t upload`) non cancellano la partizione del
-filesystem.
+Questa è l'unica situazione in cui `uploadfs` è necessario. I contenuti della
+directory `data/` sono sorgenti usate solo al momento della compilazione e non
+vengono letti dal firmware in fase di esecuzione.
 
 ---
 
@@ -181,6 +191,8 @@ configurata alcuna. Passa alla modalità access point e avvia un captive portal:
    inserire la password e toccare **Save**.
 6. Il dispositivo si riavvia e si unisce alla rete WiFi.
 7. L'OLED mostra l'indirizzo IP assegnato (ad es. `192.168.1.42`).
+
+![OLED con l'IP del dispositivo dopo il primo avvio](../img/display/heltec-default.png)
 
 ---
 

@@ -403,9 +403,9 @@ img.save("display.png")
 **URL:** `ws://<ip>/ws`
 
 The WebSocket endpoint accepts JSON-encoded messages to update element values
-and properties. The same endpoint is used by the web UI for live canvas updates
-(the firmware pushes framebuffer data to all connected clients on each render
-cycle).
+and properties. It is intended for external integrations that need lower
+latency than the REST API. The web UI itself does **not** use the WebSocket —
+it polls `GET /api/display` instead.
 
 ### Message format (client → device)
 
@@ -487,116 +487,9 @@ ws_app.run_forever()
 
 ## 13. Integration recipes
 
-### ioBroker
+External systems push values to the display by calling `POST /api/value/<name>`
+(or the WebSocket endpoint) whenever a source value changes.
 
-The repository root contains `iobroker_example.ts` — a ready-to-use ioBroker
-TypeScript script that maps data-point values to element updates via
-`POST /api/value/<name>`. Open it in your ioBroker **Script Engine** (TypeScript
-mode) and adjust the IP address and data-point IDs to match your installation.
-
-The script demonstrates:
-- Reading a sensor data-point on change and pushing the formatted value via REST.
-- Updating a bar element fill level proportional to a numeric range.
-- Calling `POST /api/save` periodically to persist the last known values.
-
-### Home Assistant
-
-**Push a value to the display:**
-
-```yaml
-# configuration.yaml
-rest_command:
-  display_temp:
-    url: "http://192.168.1.42/api/value/temp"
-    method: POST
-    content_type: "application/json"
-    payload: '{"value":"{{ states(''sensor.living_room_temperature'') }} °C"}'
-```
-
-Call `service: rest_command.display_temp` from an automation whenever the
-temperature sensor changes.
-
-**Read the firmware info as a sensor:**
-
-```yaml
-sensor:
-  - platform: rest
-    name: ESP Display Firmware
-    resource: http://192.168.1.42/api/info
-    value_template: "{{ value_json.version }}"
-    json_attributes:
-      - board
-      - displayDriver
-      - width
-      - height
-```
-
-### Node-RED
-
-A minimal Node-RED flow for live display updates:
-
-1. **MQTT-In** (or **Inject**) node — fires when a sensor value arrives.
-2. **Function** node — formats the payload:
-   ```javascript
-   msg.payload = JSON.stringify({ value: msg.payload + " °C" });
-   msg.headers = { "Content-Type": "application/json" };
-   return msg;
-   ```
-3. **HTTP-Request** node — method `POST`, URL
-   `http://192.168.1.42/api/value/temp`.
-
-For WebSocket integration, replace the HTTP-Request node with a
-**WebSocket-Out** node pointed at `ws://192.168.1.42/ws` and wrap the payload
-with the element name:
-
-```javascript
-msg.payload = JSON.stringify({ name: "temp", value: msg.payload + " °C" });
-return msg;
-```
-
-### Python
-
-Full example using `requests` for REST and `websocket-client` for WebSocket:
-
-```python
-import requests
-import json
-import time
-import websocket
-
-BASE = "http://192.168.1.42"
-
-# ── REST: create an element ──────────────────────────────────────────────────
-resp = requests.post(f"{BASE}/api/elements", json={
-    "name": "humidity",
-    "type": "text",
-    "x": 0,
-    "y": 50,
-    "fontSize": "small",
-    "value": "--"
-})
-print(resp.status_code, resp.json())  # 201 or 409 if already exists
-
-# ── REST: update a value ──────────────────────────────────────────────────────
-for i in range(5):
-    humidity = 40 + i * 3
-    r = requests.post(f"{BASE}/api/value/humidity",
-                      json={"value": f"{humidity} %"})
-    print(r.json())
-    time.sleep(1)
-
-# ── REST: save to flash ───────────────────────────────────────────────────────
-requests.post(f"{BASE}/api/save")
-
-# ── WebSocket: high-frequency updates ────────────────────────────────────────
-def on_open(ws):
-    for i in range(10):
-        ws.send(json.dumps({"name": "humidity", "value": f"{40 + i} %"}))
-        time.sleep(0.5)
-    ws.close()
-
-websocket.WebSocketApp(
-    f"ws://192.168.1.42/ws",
-    on_open=on_open,
-).run_forever()
-```
+For complete, copy-paste walkthroughs for **ioBroker**, **Home Assistant** and
+**Node-RED** — including ready-to-use files — see the dedicated
+[Integration Guide](integration.md).

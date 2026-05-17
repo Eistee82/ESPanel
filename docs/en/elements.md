@@ -48,16 +48,18 @@ bitmap fonts from U8g2.
 
 ### Font sizes
 
-| `fontSize` value | Approximate pixel height | Typical use |
-|---|---|---|
-| `"tiny"` | ~5 px | Dense status lines, labels |
-| `"small"` | ~8 px | Default; fits 8 rows on a 64 px tall display |
-| `"medium"` | ~12 px | Readable values |
-| `"large"` | ~16 px | Prominent readings |
-| `"xlarge"` | ~24 px | Single large value (e.g. temperature) |
+Each `fontSize` selects a fixed U8g2 bitmap font built into the firmware:
 
-Exact pixel heights depend on the U8g2 font selected for each size tier in the
-firmware. Character width is proportional to the character glyph.
+| `fontSize` | U8g2 font | Cell size | Typical use |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Dense status lines, labels |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Default; fits ~6 rows on a 64 px display |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Readable values |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Prominent readings |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px tall | Single large value (e.g. temperature) |
+
+The `tiny`–`large` fonts are fixed-width — the name encodes the cell size in
+pixels; `xlarge` uses the large `logisoso32` display font.
 
 ### JSON example
 
@@ -248,7 +250,7 @@ System elements are created automatically on first boot by
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Date/time via NTP; format `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Top-right; 14×12 px; auto RSSI glyph |
 
-For full behaviour details, see [Web UI — System elements](webui.md#8-system-elements).
+For full behaviour details, see [Web UI — System elements](webui.md#7-system-elements).
 
 You can reposition or hide any system element via `PUT /api/elements/<name>`
 without affecting its automatic value updates. For example, to move `sys_ip`

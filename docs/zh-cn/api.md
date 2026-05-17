@@ -390,8 +390,9 @@ img.save("display.png")
 
 **URL：** `ws://<ip>/ws`
 
-WebSocket 端点接受 JSON 编码的消息以更新元素值和属性。Web UI 使用同一端点
-进行实时画布更新（固件在每个渲染周期将帧缓冲数据推送至所有已连接的客户端）。
+WebSocket 端点接受 JSON 编码的消息以更新元素值和属性。
+它适用于需要比 REST API 更低延迟的外部集成场景。
+Web UI 本身**不**使用 WebSocket——它改为轮询 `GET /api/display`。
 
 ### 消息格式（客户端 → 设备）
 
@@ -470,115 +471,9 @@ ws_app.run_forever()
 
 ## 13. 集成示例
 
-### ioBroker
+外部系统在源数据发生变化时，通过调用 `POST /api/value/<name>`
+（或 WebSocket 端点）向显示屏推送值。
 
-仓库根目录包含 `iobroker_example.ts`——一个开箱即用的 ioBroker TypeScript 脚本，
-通过 `POST /api/value/<name>` 将数据点值映射到元素更新。在 ioBroker
-**Script Engine**（TypeScript 模式）中打开该脚本，并根据实际安装情况
-调整 IP 地址和数据点 ID。
-
-该脚本演示了以下功能：
-- 在传感器数据点发生变化时读取其值，并通过 REST 推送格式化后的结果。
-- 根据数值范围按比例更新条形元素的填充级别。
-- 定期调用 `POST /api/save` 以持久化最新已知值。
-
-### Home Assistant
-
-**向显示屏推送值：**
-
-```yaml
-# configuration.yaml
-rest_command:
-  display_temp:
-    url: "http://192.168.1.42/api/value/temp"
-    method: POST
-    content_type: "application/json"
-    payload: '{"value":"{{ states(''sensor.living_room_temperature'') }} °C"}'
-```
-
-在温度传感器值变化时，从自动化中调用 `service: rest_command.display_temp`。
-
-**将固件信息读取为传感器：**
-
-```yaml
-sensor:
-  - platform: rest
-    name: ESP Display Firmware
-    resource: http://192.168.1.42/api/info
-    value_template: "{{ value_json.version }}"
-    json_attributes:
-      - board
-      - displayDriver
-      - width
-      - height
-```
-
-### Node-RED
-
-用于实时显示更新的最简 Node-RED 流程：
-
-1. **MQTT-In**（或 **Inject**）节点——传感器值到达时触发。
-2. **Function** 节点——格式化载荷：
-   ```javascript
-   msg.payload = JSON.stringify({ value: msg.payload + " °C" });
-   msg.headers = { "Content-Type": "application/json" };
-   return msg;
-   ```
-3. **HTTP-Request** 节点——方法 `POST`，URL
-   `http://192.168.1.42/api/value/temp`。
-
-如需集成 WebSocket，将 HTTP-Request 节点替换为指向
-`ws://192.168.1.42/ws` 的 **WebSocket-Out** 节点，
-并在载荷中包含元素名称：
-
-```javascript
-msg.payload = JSON.stringify({ name: "temp", value: msg.payload + " °C" });
-return msg;
-```
-
-### Python
-
-使用 `requests` 进行 REST 调用、使用 `websocket-client` 进行 WebSocket 调用的完整示例：
-
-```python
-import requests
-import json
-import time
-import websocket
-
-BASE = "http://192.168.1.42"
-
-# ── REST: create an element ──────────────────────────────────────────────────
-resp = requests.post(f"{BASE}/api/elements", json={
-    "name": "humidity",
-    "type": "text",
-    "x": 0,
-    "y": 50,
-    "fontSize": "small",
-    "value": "--"
-})
-print(resp.status_code, resp.json())  # 201 or 409 if already exists
-
-# ── REST: update a value ──────────────────────────────────────────────────────
-for i in range(5):
-    humidity = 40 + i * 3
-    r = requests.post(f"{BASE}/api/value/humidity",
-                      json={"value": f"{humidity} %"})
-    print(r.json())
-    time.sleep(1)
-
-# ── REST: save to flash ───────────────────────────────────────────────────────
-requests.post(f"{BASE}/api/save")
-
-# ── WebSocket: high-frequency updates ────────────────────────────────────────
-def on_open(ws):
-    for i in range(10):
-        ws.send(json.dumps({"name": "humidity", "value": f"{40 + i} %"}))
-        time.sleep(0.5)
-    ws.close()
-
-websocket.WebSocketApp(
-    f"ws://192.168.1.42/ws",
-    on_open=on_open,
-).run_forever()
-```
+关于 **ioBroker**、**Home Assistant** 和 **Node-RED** 的完整可复制操作步骤
+（包含开箱即用的文件），请参见专门的
+[集成指南](integration.md)。

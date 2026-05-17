@@ -8,7 +8,8 @@
 2. [Web UI 指南](webui.md) — 每个界面与控件的完整操作说明
 3. [API 参考](api.md) — REST 与 WebSocket 协议及示例
 4. [元素参考](elements.md) — 每种元素类型的全部属性
-5. [常见问题 / 故障排查](faq.md)
+5. [集成指南](integration.md) — ioBroker、Home Assistant、Node-RED
+6. [常见问题 / 故障排查](faq.md)
 
 ## 什么是 ESP.IoT.Display？
 
@@ -51,7 +52,8 @@ ESP8266 微控制器的可配置单色显示控制器，支持连接 OLED 或 LC
 git clone https://github.com/Eistee82/ESP.IoT.Display.git
 cd ESP.IoT.Display
 pio run -e ttgo-lora32 -t upload
-pio run -e ttgo-lora32 -t uploadfs
+# 仅 ESP8266 开发板需要此步骤——格式化 LittleFS 以确保配置可持久化：
+# pio run -e ttgo-lora32 -t uploadfs
 ```
 
 首次烧录完成后，连接到名为 `ESP32-Display` 的 WiFi 热点，

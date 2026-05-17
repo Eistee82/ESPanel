@@ -136,17 +136,26 @@ pio run -e ttgo-lora32 -t upload --upload-port /dev/ttyUSB0
 
 ---
 
-## 7. 烧录文件系统
+## 7. 烧录文件系统（可选）
 
-Web UI（`data/www/index.html`）由 LittleFS 分区提供服务。
-必须单独烧录文件系统镜像，否则浏览器访问 `http://<ip>/` 时将收到 `404` 错误。
+Web UI **并非**设备上的独立文件——它在构建时由
+`scripts/gen_html_content.py` 压缩后直接嵌入到固件中（PROGMEM）。
+因此，普通固件烧录（`-t upload`）已包含完整的 Web UI，
+访问 `http://<ip>/` 不会出现 `404`。
+
+LittleFS 分区仅用于存储元素配置（`/config.json`）。
+在 ESP32 / ESP32-S3 / ESP32-C3 上，固件会在首次启动时自动格式化该分区
+（`LittleFS.begin(true)`），无需任何手动操作。
+
+在 **ESP8266** 开发板上，LittleFS 不会自动格式化。
+烧录一次文件系统镜像可确保配置从第一次启动起就能正常保存：
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-初次克隆仓库后需执行此步骤一次，此后每次修改 `data/` 目录下的任意文件时均需重新执行。
-普通固件更新（`-t upload`）不会擦除文件系统分区。
+这是唯一需要使用 `uploadfs` 的情况。`data/` 目录的内容仅为构建时的源文件，
+固件在运行时不会读取它们。
 
 ---
 
@@ -162,6 +171,8 @@ pio run -e <env> -t uploadfs
 5. 从扫描列表中选择您的家庭或办公网络，输入密码，然后点击 **Save**。
 6. 设备重启并加入您的 WiFi 网络。
 7. OLED 上将显示分配的 IP 地址（例如 `192.168.1.42`）。
+
+![首次启动后 OLED 显示设备 IP](../img/display/heltec-default.png)
 
 ---
 

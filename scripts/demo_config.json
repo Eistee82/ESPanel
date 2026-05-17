@@ -10,7 +10,7 @@
   { "name": "demo_temp_label", "type": "text", "x": 0, "y": 35,
     "fontSize": "small", "value": "Temp" },
   { "name": "demo_temp_value", "type": "text", "x": 50, "y": 35,
-    "fontSize": "small", "value": "22.4 C", "align": "left" },
+    "fontSize": "small", "value": "22.4 °C", "align": "left" },
   { "name": "demo_humidity_label", "type": "text", "x": 0, "y": 47,
     "fontSize": "small", "value": "Humid" },
   { "name": "demo_humidity_value", "type": "text", "x": 50, "y": 47,

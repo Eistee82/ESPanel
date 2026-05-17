@@ -4,18 +4,20 @@
 
 ---
 
-## Przeglądarka wyświetla błąd 404 po otwarciu `http://<ip>/`
+## Interfejs Web UI nie ładuje się / strona jest pusta
 
-Interfejs Web UI jest serwowany z partycji systemu plików LittleFS, która musi być
-wgrana osobno od oprogramowania układowego. Uruchom:
+Interfejs Web UI jest wbudowany bezpośrednio w oprogramowanie układowe (PROGMEM),
+więc pomyślne wgranie firmware zawsze go zawiera — `http://<ip>/` nigdy nie zwraca
+błędu `404`.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+Jeśli strona w ogóle się nie ładuje:
 
-Krok ten należy wykonać co najmniej raz po pierwszym sklonowaniu repozytorium, a
-następnie za każdym razem, gdy zmodyfikujesz dowolny plik w katalogu `data/`. Zwykła
-aktualizacja oprogramowania układowego (`-t upload`) nie dotyka partycji systemu plików.
+1. Sprawdź, czy urządzenie jest w sieci — jego adres IP jest widoczny na wyświetlaczu OLED. Spróbuj wykonać ping.
+2. Upewnij się, że używasz `http://`, a nie `https://` — firmware działa wyłącznie na zwykłym HTTP.
+3. Niektóre przeglądarki buforują starą stronę. Przeładuj z pominięciem pamięci podręcznej (Ctrl+F5).
+
+Jeśli strona się ładuje, ale kanwa podglądu na żywo pozostaje czarna, podsystem wyświetlacza
+firmware może nie być jeszcze zainicjalizowany — odłącz i podłącz zasilanie urządzenia.
 
 ---
 

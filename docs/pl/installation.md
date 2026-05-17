@@ -144,17 +144,26 @@ rozpocznie się automatycznie po przejściu układu w tryb pobierania.
 
 ## 7. Wgrywanie systemu plików
 
-Interfejs Web UI (`data/www/index.html`) jest serwowany z partycji LittleFS. System plików
-musi być wgrany osobno — w przeciwnym razie przeglądarka otrzyma błąd `404` po otwarciu
-`http://<ip>/`.
+Interfejs Web UI **nie** jest osobnym plikiem na urządzeniu — jest skompresowany i wbudowany
+bezpośrednio w oprogramowanie układowe (PROGMEM) przez `scripts/gen_html_content.py` podczas
+kompilacji. Zwykłe wgranie firmware (`-t upload`) zawiera zatem kompletny interfejs Web UI,
+a otwarcie `http://<ip>/` nigdy nie zwraca błędu `404`.
+
+Partycja LittleFS służy wyłącznie do przechowywania konfiguracji elementów (`/config.json`).
+Na płytkach ESP32 / ESP32-S3 / ESP32-C3 firmware formatuje tę partycję automatycznie przy
+pierwszym uruchomieniu (`LittleFS.begin(true)`) — żadna akcja nie jest wymagana.
+
+Na płytkach **ESP8266** LittleFS nie jest formatowany automatycznie. Jednorazowe wgranie
+obrazu systemu plików zapewnia możliwość zapisywania konfiguracji już od pierwszego
+uruchomienia:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Ten krok jest wymagany raz po pierwszym sklonowaniu repozytorium, a następnie za każdym razem,
-gdy zmodyfikujesz dowolny plik w katalogu `data/`. Zwykłe aktualizacje oprogramowania układowego
-(`-t upload`) nie kasują partycji systemu plików.
+Jest to jedyna sytuacja, w której `uploadfs` jest wymagany. Zawartość katalogu `data/`
+to wyłącznie źródła używane podczas kompilacji i nie jest odczytywana przez firmware
+w czasie działania.
 
 ---
 

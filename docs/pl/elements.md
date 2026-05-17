@@ -49,16 +49,18 @@ monochromatycznych czcionek bitmapowych z U8g2.
 
 ### Rozmiary czcionek
 
-| Wartość `fontSize` | Przybliżona wysokość w pikselach | Typowe zastosowanie |
-|---|---|---|
-| `"tiny"` | ~5 px | Gęste linie statusu, etykiety |
-| `"small"` | ~8 px | Domyślna; mieści 8 wierszy na wyświetlaczu o wysokości 64 pikseli |
-| `"medium"` | ~12 px | Czytelne wartości |
-| `"large"` | ~16 px | Wyróżnione odczyty |
-| `"xlarge"` | ~24 px | Pojedyncza duża wartość (np. temperatura) |
+Każda wartość `fontSize` wybiera stałą czcionkę bitmapową U8g2 wbudowaną w firmware:
 
-Dokładne wysokości w pikselach zależą od czcionki U8g2 wybranej dla każdego poziomu
-rozmiaru w oprogramowaniu układowym. Szerokość znaków jest proporcjonalna do glifów.
+| `fontSize` | Czcionka U8g2 | Rozmiar komórki | Typowe zastosowanie |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Gęste linie statusu, etykiety |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Domyślna; mieści ~6 wierszy na wyświetlaczu 64 px |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Czytelne wartości |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Wyróżnione odczyty |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px wysokości | Pojedyncza duża wartość (np. temperatura) |
+
+Czcionki `tiny`–`large` mają stałą szerokość — nazwa koduje rozmiar komórki w pikselach;
+`xlarge` używa dużej czcionki wyświetlaczowej `logisoso32`.
 
 ### Przykład JSON
 
@@ -249,7 +251,7 @@ uruchomieniu przez `ensureSystemElements()`. Ich domyślne pozycje i właściwo�
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Data/godzina przez NTP; format `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Górny prawy róg; 14×12 px; automatyczny glif RSSI |
 
-Pełny opis działania znajdziesz w [Interfejs Web UI — Elementy systemowe](webui.md#8-elementy-systemowe).
+Pełny opis działania znajdziesz w [Interfejs Web UI — Elementy systemowe](webui.md#7-elementy-systemowe).
 
 Możesz zmienić pozycję lub ukryć dowolny element systemowy przez `PUT /api/elements/<name>`
 bez wpływu na automatyczne aktualizacje jego wartości. Na przykład, aby przenieść

@@ -8,7 +8,8 @@
 2. [Руководство по веб-интерфейсу](webui.md) — подробный обзор всех экранов и элементов управления
 3. [Справочник API](api.md) — протокол REST + WebSocket с примерами
 4. [Справочник элементов](elements.md) — все свойства каждого типа элемента
-5. [Частые вопросы / Устранение неполадок](faq.md)
+5. [Руководство по интеграции](integration.md) — ioBroker, Home Assistant, Node-RED
+6. [Частые вопросы / Устранение неполадок](faq.md)
 
 ## Что такое ESP.IoT.Display?
 
@@ -59,7 +60,8 @@ ESP32-S3 / ESP32-C3 / ESP8266 с подключённым OLED или LCD. На�
 git clone https://github.com/Eistee82/ESP.IoT.Display.git
 cd ESP.IoT.Display
 pio run -e ttgo-lora32 -t upload
-pio run -e ttgo-lora32 -t uploadfs
+# Только для плат ESP8266 — форматирует LittleFS, чтобы конфигурация сохранялась:
+# pio run -e ttgo-lora32 -t uploadfs
 ```
 
 После первой прошивки подключитесь к точке доступа WiFi `ESP32-Display` и

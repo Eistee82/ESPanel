@@ -1,4 +1,4 @@
-# ESP.IoT.Display — 用户手册（中文）
+# ESPanel — 用户手册（中文）
 
 [← 返回仓库 README](../../README.md)
 
@@ -11,9 +11,9 @@
 5. [集成指南](integration.md) — ioBroker、Home Assistant、Node-RED
 6. [常见问题 / 故障排查](faq.md)
 
-## 什么是 ESP.IoT.Display？
+## 什么是 ESPanel？
 
-ESP.IoT.Display 是一款面向 ESP32 / ESP32-S3 / ESP32-C3 /
+ESPanel 是一款面向 ESP32 / ESP32-S3 / ESP32-C3 /
 ESP8266 微控制器的可配置单色显示控制器，支持连接 OLED 或 LCD。
 完全通过 Web 浏览器配置显示内容，无需重新烧录固件即可更改显示效果。
 可通过 REST API 或 WebSocket 从任意外部系统实时推送数据。
@@ -49,14 +49,14 @@ ESP8266 微控制器的可配置单色显示控制器，支持连接 OLED 或 LC
 ## 快速开始（30 秒）
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 pio run -e ttgo-lora32 -t upload
 # 仅 ESP8266 开发板需要此步骤——格式化 LittleFS 以确保配置可持久化：
 # pio run -e ttgo-lora32 -t uploadfs
 ```
 
-首次烧录完成后，连接到名为 `ESP32-Display` 的 WiFi 热点，
+首次烧录完成后，连接到名为 `ESPanel` 的 WiFi 热点，
 按照强制门户提示加入您的网络。设备 IP 地址随即显示在 OLED 上；
 在浏览器中打开 `http://<ip>/` 即可开始配置显示内容。
 

@@ -1,11 +1,11 @@
 {
-  "name": "ESP.IoT.Display",
+  "name": "ESPanel",
   "version": "1.0.0",
   "description": "Configurable monochrome OLED/LCD display controller for ESP32 (and S3/C3/ESP8266) with web UI, REST + WebSocket API and multi-board support.",
   "keywords": ["esp32", "esp8266", "esp32-s3", "esp32-c3", "oled", "ssd1306", "sh1106", "sh1107", "ssd1309", "pcd8544", "display", "webserver", "websocket", "iot", "iobroker", "home-assistant"],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Eistee82/ESP.IoT.Display.git"
+    "url": "https://github.com/Eistee82/ESPanel.git"
   },
   "authors": [
     {

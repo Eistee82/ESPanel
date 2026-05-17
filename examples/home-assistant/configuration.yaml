@@ -1,4 +1,4 @@
-# ESP.IoT.Display — Home Assistant integration
+# ESPanel — Home Assistant integration
 # Merge these blocks into your configuration.yaml.
 # Replace 192.168.1.42 with your device's IP address.
 

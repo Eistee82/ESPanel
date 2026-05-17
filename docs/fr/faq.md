@@ -46,7 +46,7 @@ Causes possibles :
 
 ## Le WiFi ne se connecte jamais / le portail captif n'apparaît pas
 
-1. Connectez-vous au point d'accès WiFi ouvert `ESP32-Display` depuis un téléphone ou un ordinateur portable.
+1. Connectez-vous au point d'accès WiFi ouvert `ESPanel` depuis un téléphone ou un ordinateur portable.
 2. Si le portail captif ne s'affiche pas automatiquement, ouvrez un navigateur et accédez à
    `http://192.168.4.1`.
 3. Sélectionnez **Configure WiFi**, choisissez votre réseau, saisissez le mot de passe et sauvegardez.
@@ -143,7 +143,7 @@ votre réseau WiFi et affiche son adresse IP attribuée sur l'OLED (rendue par l
 Ouvrez `http://<cette-ip>/` dans un navigateur sur le même réseau pour accéder à l'interface web.
 
 Si l'OLED est endommagé ou ne s'affiche pas, vous pouvez trouver l'IP de l'appareil via le
-tableau des clients DHCP de votre routeur — recherchez un appareil nommé `ESP32-Display` ou
+tableau des clients DHCP de votre routeur — recherchez un appareil nommé `ESPanel` ou
 avec le préfixe MAC d'Espressif Systems.
 
 ---
@@ -167,7 +167,7 @@ rapidement depuis un script externe (p. ex. plus rapidement que ~10 Hz), essayez
 ## Où puis-je signaler un bogue ou demander une fonctionnalité ?
 
 Ouvrez un ticket sur le dépôt GitHub :
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Pour les problèmes de sécurité, lisez [SECURITY.md](../../SECURITY.md) avant de publier
 publiquement.

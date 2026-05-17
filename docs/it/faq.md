@@ -51,7 +51,7 @@ Possibili cause:
 
 ## Il WiFi non si connette mai / il captive portal non appare
 
-1. Connettersi all'AP WiFi aperto `ESP32-Display` da un telefono o laptop.
+1. Connettersi all'AP WiFi aperto `ESPanel` da un telefono o laptop.
 2. Se il captive portal non si apre automaticamente, aprire un browser e
    andare su `http://192.168.4.1`.
 3. Selezionare **Configure WiFi**, scegliere la propria rete, inserire la
@@ -156,7 +156,7 @@ l'interfaccia web.
 
 Se l'OLED è danneggiato o non funziona, è possibile trovare l'IP del
 dispositivo tramite la tabella dei client DHCP del router — cercare un
-dispositivo denominato `ESP32-Display` o con il prefisso MAC di Espressif
+dispositivo denominato `ESPanel` o con il prefisso MAC di Espressif
 Systems.
 
 ---
@@ -181,7 +181,7 @@ di ~10 Hz), provare a:
 ## Dove posso segnalare un bug o richiedere una funzionalità?
 
 Aprire un issue sul repository GitHub:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Per i problemi di sicurezza, leggere [SECURITY.md](../../SECURITY.md) prima
 di pubblicare pubblicamente.

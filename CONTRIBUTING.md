@@ -1,4 +1,4 @@
-# Contributing to ESP.IoT.Display
+# Contributing to ESPanel
 
 Thanks for taking the time to look into contributing! Bug reports, feature
 requests, board/display support, code, and translations — everything is
@@ -34,8 +34,8 @@ Prerequisites:
 Clone and build:
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 pio run -e ttgo-lora32        # or any of the 14 envs
 ```
 

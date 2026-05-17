@@ -19,7 +19,7 @@
 
 ## 1. Aperçu matériel
 
-ESP.IoT.Display fonctionne sur une large gamme de cartes de développement de la famille ESP32
+ESPanel fonctionne sur une large gamme de cartes de développement de la famille ESP32
 équipées d'un écran OLED ou LCD monochrome. Toutes les affectations de broches spécifiques à chaque
 carte (SDA, SCL, RST, Vext) sont définies via les drapeaux de compilation `platformio.ini` — le
 code source du firmware est indépendant de la carte.
@@ -86,8 +86,8 @@ intégré pour toutes les commandes `pio`.
 ## 4. Clonage du dépôt
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 ```
 
 Toutes les commandes suivantes supposent que le répertoire racine du projet est le répertoire de travail.
@@ -173,7 +173,7 @@ Au tout premier démarrage (ou après une réinitialisation des identifiants), l
 aucun réseau WiFi car aucun n'a encore été configuré. Il bascule en mode point d'accès et exécute
 un portail captif :
 
-1. L'appareil ouvre un **point d'accès WiFi ouvert** nommé **`ESP32-Display`**.
+1. L'appareil ouvre un **point d'accès WiFi ouvert** nommé **`ESPanel`**.
 2. Connectez-vous à celui-ci depuis votre téléphone, ordinateur portable ou tablette — aucun mot de passe requis.
 3. Une page de portail captif s'ouvre automatiquement. Si elle n'apparaît pas dans quelques
    secondes, ouvrez un navigateur et accédez à `http://192.168.4.1`.

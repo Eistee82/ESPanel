@@ -2,7 +2,7 @@
 
 [← Powrót do podręcznika polskiego](README.md)
 
-Podłącz ESP.IoT.Display do systemu automatyki domowej, przesyłając wartości do elementów
+Podłącz ESPanel do systemu automatyki domowej, przesyłając wartości do elementów
 wyświetlacza za każdym razem, gdy wartość źródłowa ulegnie zmianie. Każda integracja
 opiera się na dwóch tych samych zasadach:
 

@@ -2,7 +2,7 @@
 
 [← Volver al manual en español](README.md)
 
-Conecte ESP.IoT.Display a un sistema de automatización del hogar enviando valores a los
+Conecte ESPanel a un sistema de automatización del hogar enviando valores a los
 elementos de la pantalla cada vez que cambia un valor de origen. Cada integración usa las
 mismas dos ideas:
 

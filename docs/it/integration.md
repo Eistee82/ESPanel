@@ -2,7 +2,7 @@
 
 [← Torna al manuale italiano](README.md)
 
-Collegare ESP.IoT.Display a un sistema di home automation inviando valori agli
+Collegare ESPanel a un sistema di home automation inviando valori agli
 elementi del display ogni volta che un valore sorgente cambia. Ogni integrazione
 si basa sulle stesse due idee:
 

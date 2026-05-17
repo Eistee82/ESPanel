@@ -42,7 +42,7 @@ Web UI 直接嵌入在固件中（PROGMEM），因此固件烧录成功后始终
 
 ## WiFi 始终无法连接 / 强制门户未出现
 
-1. 使用手机或笔记本电脑连接 `ESP32-Display` 开放 WiFi 热点。
+1. 使用手机或笔记本电脑连接 `ESPanel` 开放 WiFi 热点。
 2. 若强制门户未自动弹出，请打开浏览器并访问 `http://192.168.4.1`。
 3. 选择 **Configure WiFi**，选择您的网络，输入密码并保存。
 
@@ -129,7 +129,7 @@ curl -X POST http://192.168.1.42/api/save
 在同一网络中的浏览器中打开 `http://<该ip>/` 即可访问 Web UI。
 
 若 OLED 损坏或无法显示，可通过路由器的 DHCP 客户端列表查找设备 IP——
-查找名为 `ESP32-Display` 的设备或具有乐鑫系统（Espressif Systems）MAC 地址前缀的设备。
+查找名为 `ESPanel` 的设备或具有乐鑫系统（Espressif Systems）MAC 地址前缀的设备。
 
 ---
 
@@ -148,6 +148,6 @@ curl -X POST http://192.168.1.42/api/save
 ## 如何报告错误或提交功能请求？
 
 请在 GitHub 仓库中提交 Issue：
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 对于安全问题，请在公开发帖前先阅读 [SECURITY.md](../../SECURITY.md)。

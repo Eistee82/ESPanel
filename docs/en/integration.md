@@ -2,7 +2,7 @@
 
 [← Back to English manual](README.md)
 
-Connect ESP.IoT.Display to a home-automation system by pushing values to display
+Connect ESPanel to a home-automation system by pushing values to display
 elements whenever a source value changes. Every integration uses the same two
 ideas:
 

@@ -43,7 +43,7 @@ Posibles causas:
 
 ## El WiFi nunca se conecta / el portal cautivo no aparece
 
-1. Conéctese al punto de acceso WiFi abierto `ESP32-Display` desde un teléfono o portátil.
+1. Conéctese al punto de acceso WiFi abierto `ESPanel` desde un teléfono o portátil.
 2. Si el portal cautivo no aparece automáticamente, abra un navegador y vaya a
    `http://192.168.4.1`.
 3. Seleccione **Configure WiFi**, elija su red, introduzca la contraseña y guarde.
@@ -140,7 +140,7 @@ elemento del sistema `sys_ip` en la parte superior izquierda de la pantalla, p. 
 Abra `http://<esa-ip>/` en un navegador de la misma red para acceder a la interfaz web.
 
 Si la pantalla OLED está dañada o no renderiza, puede encontrar la IP del dispositivo en la
-tabla de clientes DHCP de su router — busque un dispositivo llamado `ESP32-Display` o con
+tabla de clientes DHCP de su router — busque un dispositivo llamado `ESPanel` o con
 el prefijo MAC de Espressif Systems.
 
 ---
@@ -164,7 +164,7 @@ rápidamente desde un script externo (p. ej. a más de ~10 Hz), pruebe a:
 ## ¿Dónde puedo reportar un error o solicitar una función?
 
 Abra una incidencia en el repositorio de GitHub:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Para problemas de seguridad, lea [SECURITY.md](../../SECURITY.md) antes de publicar
 de forma pública.

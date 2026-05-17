@@ -12,7 +12,7 @@
 If you find a security issue (e.g. an unauthenticated API endpoint that
 allows unintended modification, or a remote-code-execution vector), please
 **do not** open a public issue. Instead, open a GitHub Security Advisory:
-<https://github.com/Eistee82/ESP.IoT.Display/security/advisories/new>.
+<https://github.com/Eistee82/ESPanel/security/advisories/new>.
 
 ## Known Security Limitations
 

@@ -1,4 +1,4 @@
-# ESP.IoT.Display — User Manual (English)
+# ESPanel — User Manual (English)
 
 [← Back to repository README](../../README.md)
 
@@ -11,7 +11,7 @@
 5. [Integration Guide](integration.md) — ioBroker, Home Assistant, Node-RED
 6. [FAQ / Troubleshooting](faq.md)
 
-## What is ESP.IoT.Display?
+## What is ESPanel?
 
 A configurable monochrome display controller for ESP32 / ESP32-S3 / ESP32-C3 /
 ESP8266 microcontrollers with an attached OLED or LCD. Configure what the display
@@ -49,14 +49,14 @@ Key features:
 ## Quick start (30 seconds)
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 pio run -e ttgo-lora32 -t upload
 # ESP8266 boards only — formats LittleFS so the configuration persists:
 # pio run -e ttgo-lora32 -t uploadfs
 ```
 
-After the first flash, connect to the `ESP32-Display` WiFi access point and
+After the first flash, connect to the `ESPanel` WiFi access point and
 follow the captive-portal setup to join your network. The device IP then appears
 on the OLED; open `http://<ip>/` in a browser to start configuring your display.
 

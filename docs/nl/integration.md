@@ -2,7 +2,7 @@
 
 [← Terug naar de Nederlandse handleiding](README.md)
 
-Verbind ESP.IoT.Display met een domoticasysteem door waarden naar displayelementen te
+Verbind ESPanel met een domoticasysteem door waarden naar displayelementen te
 sturen telkens wanneer een bronwaarde verandert. Elke integratie werkt op basis van
 dezelfde twee principes:
 

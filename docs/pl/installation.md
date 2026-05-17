@@ -19,7 +19,7 @@
 
 ## 1. Przegląd sprzętu
 
-ESP.IoT.Display działa na szerokiej gamie płytek deweloperskich z rodziny ESP32 wyposażonych
+ESPanel działa na szerokiej gamie płytek deweloperskich z rodziny ESP32 wyposażonych
 w monochromatyczny wyświetlacz OLED lub LCD. Wszystkie przypisania pinów specyficzne dla danej
 płytki (SDA, SCL, RST, Vext) są ustawiane przez flagi kompilacji w `platformio.ini` —
 kod źródłowy oprogramowania układowego jest niezależny od płytki.
@@ -87,8 +87,8 @@ terminala do wykonywania wszystkich poleceń `pio`.
 ## 4. Klonowanie repozytorium
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 ```
 
 Wszystkie kolejne polecenia zakładają, że katalog główny projektu jest bieżącym katalogiem roboczym.
@@ -173,7 +173,7 @@ Przy pierwszym włączeniu zasilania (lub po zresetowaniu danych logowania) urz�
 połączyć się z żadną siecią WiFi, ponieważ żadna nie została jeszcze skonfigurowana. Przełącza się
 w tryb punktu dostępowego i uruchamia captive portal:
 
-1. Urządzenie otwiera **otwarty punkt dostępowy WiFi** o nazwie **`ESP32-Display`**.
+1. Urządzenie otwiera **otwarty punkt dostępowy WiFi** o nazwie **`ESPanel`**.
 2. Połącz się z nim ze swojego telefonu, laptopa lub tabletu — żadne hasło nie jest wymagane.
 3. Strona captive portalu otwiera się automatycznie. Jeśli nie pojawi się w ciągu kilku
    sekund, otwórz przeglądarkę i przejdź pod adres `http://192.168.4.1`.

@@ -2,7 +2,7 @@
 
 [← Zurück zum Benutzerhandbuch](README.md)
 
-Verbinden Sie ESP.IoT.Display mit einem Heimautomatisierungssystem, indem Sie
+Verbinden Sie ESPanel mit einem Heimautomatisierungssystem, indem Sie
 Werte an Display-Elemente übertragen, sobald sich ein Quellwert ändert. Jede
 Integration beruht auf denselben zwei Grundprinzipien:
 

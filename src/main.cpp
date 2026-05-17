@@ -66,7 +66,7 @@ void setup() {
 
     WiFiManager wm;
     wm.setConfigPortalTimeout(600);
-    if (!wm.autoConnect("ESP32-Display")) {
+    if (!wm.autoConnect("ESPanel")) {
         Serial.println("WiFi connect failed, restarting...");
         delay(3000);
         ESP.restart();

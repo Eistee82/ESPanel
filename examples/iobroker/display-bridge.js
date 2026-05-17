@@ -1,5 +1,5 @@
 /*
- * ESP.IoT.Display — ioBroker bridge
+ * ESPanel — ioBroker bridge
  *
  * Pushes ioBroker state values to display elements over the REST API.
  * Paste this into a JavaScript script in the ioBroker Script Engine adapter.
@@ -36,7 +36,7 @@ function pushValue(element, value) {
     httpPost(url, JSON.stringify({ value: value }),
         { headers: { 'Content-Type': 'application/json' } },
         (err) => {
-            if (err) log('ESP.IoT.Display: ' + element + ' failed: ' + err, 'warn');
+            if (err) log('ESPanel: ' + element + ' failed: ' + err, 'warn');
         });
 }
 
@@ -46,4 +46,4 @@ for (const m of MAPPINGS) {
     });
 }
 
-log('ESP.IoT.Display bridge active — ' + MAPPINGS.length + ' mapping(s)');
+log('ESPanel bridge active — ' + MAPPINGS.length + ' mapping(s)');

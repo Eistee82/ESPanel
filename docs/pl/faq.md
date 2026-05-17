@@ -45,7 +45,7 @@ Możliwe przyczyny:
 
 ## WiFi nigdy się nie łączy / captive portal nie pojawia się
 
-1. Połącz się z otwartym punktem dostępowym WiFi `ESP32-Display` z telefonu lub laptopa.
+1. Połącz się z otwartym punktem dostępowym WiFi `ESPanel` z telefonu lub laptopa.
 2. Jeśli captive portal nie pojawi się automatycznie, otwórz przeglądarkę i przejdź
    pod adres `http://192.168.4.1`.
 3. Wybierz **Configure WiFi**, wybierz swoją sieć, wprowadź hasło i zapisz.
@@ -143,7 +143,7 @@ Otwórz `http://<ten-ip>/` w przeglądarce w tej samej sieci, aby uzyskać dost�
 interfejsu Web UI.
 
 Jeśli wyświetlacz OLED jest uszkodzony lub nie renderuje, adres IP urządzenia możesz
-znaleźć w tabeli klientów DHCP routera — szukaj urządzenia o nazwie `ESP32-Display`
+znaleźć w tabeli klientów DHCP routera — szukaj urządzenia o nazwie `ESPanel`
 lub z prefiksem MAC Espressif Systems.
 
 ---
@@ -167,7 +167,7 @@ aktualizacje bardzo szybko z zewnętrznego skryptu (np. szybciej niż ~10 Hz), s
 ## Gdzie mogę zgłosić błąd lub poprosić o funkcję?
 
 Otwórz zgłoszenie w repozytorium GitHub:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 W przypadku problemów z bezpieczeństwem przeczytaj [SECURITY.md](../../SECURITY.md)
 przed publicznym zgłoszeniem.

@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="ESP.IoT.Display" width="700">
+  <img src="docs/img/banner.png" alt="ESPanel" width="700">
 </p>
 
-# ESP.IoT.Display
+# ESPanel
 
-[![CI](https://github.com/Eistee82/ESP.IoT.Display/actions/workflows/ci.yml/badge.svg)](https://github.com/Eistee82/ESP.IoT.Display/actions/workflows/ci.yml)
+[![CI](https://github.com/Eistee82/ESPanel/actions/workflows/ci.yml/badge.svg)](https://github.com/Eistee82/ESPanel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/Eistee82/ESP.IoT.Display)](https://github.com/Eistee82/ESP.IoT.Display/releases)
+[![Latest Release](https://img.shields.io/github/v/release/Eistee82/ESPanel)](https://github.com/Eistee82/ESPanel/releases)
 
 A configurable monochrome OLED/LCD display controller for ESP32, ESP32-S3,
 ESP32-C3 and ESP8266 microcontrollers — define text, bars, rectangles, lines
@@ -47,15 +47,15 @@ Full pin notes and wiring details: [docs/en/installation.md](docs/en/installatio
 ## Quick Start
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 pio run -e <your-board-env> -t upload
 # ESP8266 boards only — formats LittleFS so the configuration persists:
 # pio run -e <your-board-env> -t uploadfs
 ```
 
 After the first flash, the device opens an open WiFi access point named
-`ESP32-Display`. Connect, enter your WiFi credentials in the captive
+`ESPanel`. Connect, enter your WiFi credentials in the captive
 portal, and the device will reboot and join your network. The OLED then
 shows its IP — open `http://<that-ip>/` in your browser.
 

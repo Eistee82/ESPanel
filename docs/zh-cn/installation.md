@@ -19,7 +19,7 @@
 
 ## 1. 硬件概述
 
-ESP.IoT.Display 可在各种 ESP32 系列开发板上运行，这些开发板需连接单色 OLED 或 LCD。
+ESPanel 可在各种 ESP32 系列开发板上运行，这些开发板需连接单色 OLED 或 LCD。
 所有特定于开发板的引脚分配（SDA、SCL、RST、Vext）均通过 `platformio.ini`
 构建标志进行设置——固件源码与具体开发板无关。
 
@@ -83,8 +83,8 @@ pip install platformio
 ## 4. 克隆仓库
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 ```
 
 后续所有命令均以项目根目录作为工作目录。
@@ -164,7 +164,7 @@ pio run -e <env> -t uploadfs
 设备首次上电（或凭据重置后），由于尚未配置任何 WiFi 网络，
 将无法连接。此时设备会切换到接入点模式并运行强制门户：
 
-1. 设备开启一个名为 **`ESP32-Display`** 的**开放 WiFi 热点**。
+1. 设备开启一个名为 **`ESPanel`** 的**开放 WiFi 热点**。
 2. 使用手机、笔记本电脑或平板电脑连接该热点，无需密码。
 3. 强制门户页面将自动弹出。若几秒内未弹出，请打开浏览器并访问 `http://192.168.4.1`。
 4. 点击 **Configure WiFi**。

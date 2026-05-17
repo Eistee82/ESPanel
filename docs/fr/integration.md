@@ -2,7 +2,7 @@
 
 [← Retour au manuel français](README.md)
 
-Connectez ESP.IoT.Display à un système domotique en envoyant des valeurs aux éléments
+Connectez ESPanel à un système domotique en envoyant des valeurs aux éléments
 d'affichage à chaque changement d'une valeur source. Chaque intégration repose sur les mêmes
 deux principes :
 

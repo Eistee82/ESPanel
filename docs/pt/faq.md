@@ -51,7 +51,7 @@ Possíveis causas:
 
 ## O WiFi nunca liga / o portal cativo não aparece
 
-1. Ligue-se ao ponto de acesso WiFi aberto `ESP32-Display` a partir de um
+1. Ligue-se ao ponto de acesso WiFi aberto `ESPanel` a partir de um
    telemóvel ou portátil.
 2. Se o portal cativo não aparecer automaticamente, abra um navegador e aceda a
    `http://192.168.4.1`.
@@ -153,7 +153,7 @@ Abra `http://<esse-ip>/` num navegador na mesma rede para aceder à interface we
 
 Se o OLED estiver danificado ou não estiver a renderizar, pode encontrar o
 endereço IP do dispositivo na tabela de clientes DHCP do seu router — procure
-um dispositivo com o nome `ESP32-Display` ou com o prefixo MAC da Espressif
+um dispositivo com o nome `ESPanel` ou com o prefixo MAC da Espressif
 Systems.
 
 ---
@@ -178,7 +178,7 @@ rapidamente que ~10 Hz), experimente:
 ## Onde posso reportar um erro ou solicitar uma funcionalidade?
 
 Abra uma issue no repositório GitHub:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Para problemas de segurança, leia [SECURITY.md](../../SECURITY.md) antes de
 publicar publicamente.

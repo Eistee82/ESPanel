@@ -1,4 +1,4 @@
-# ESP.IoT.Display — example automations
+# ESPanel — example automations
 # These call the rest_command services defined in configuration.yaml.
 
 - alias: "ESP Display - show living room temperature"

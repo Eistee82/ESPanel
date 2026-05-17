@@ -1,6 +1,6 @@
 # Integration examples
 
-Ready-to-use files for connecting ESP.IoT.Display to home-automation platforms.
+Ready-to-use files for connecting ESPanel to home-automation platforms.
 Each file uses the placeholder device IP `192.168.1.42` — replace it with your
 own device's address.
 

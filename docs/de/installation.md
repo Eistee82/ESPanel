@@ -19,7 +19,7 @@
 
 ## 1. Hardware-Übersicht
 
-ESP.IoT.Display läuft auf einer Vielzahl von ESP32-Entwicklungsboards mit
+ESPanel läuft auf einer Vielzahl von ESP32-Entwicklungsboards mit
 angeschlossenem Monochrom-OLED oder -LCD. Alle boardspezifischen
 Pin-Zuweisungen (SDA, SCL, RST, Vext) werden über `platformio.ini`-Build-Flags
 gesetzt — der Firmware-Quellcode ist board-unabhängig.
@@ -87,8 +87,8 @@ verwenden das integrierte Terminal für alle `pio`-Befehle.
 ## 4. Repository klonen
 
 ```bash
-git clone https://github.com/Eistee82/ESP.IoT.Display.git
-cd ESP.IoT.Display
+git clone https://github.com/Eistee82/ESPanel.git
+cd ESPanel
 ```
 
 Alle nachfolgenden Befehle setzen das Projektverzeichnis als Arbeitsverzeichnis voraus.
@@ -177,7 +177,7 @@ Beim allerersten Einschalten (oder nach dem Zurücksetzen der Zugangsdaten) kann
 das Gerät keinem WLAN-Netzwerk beitreten, da noch keines konfiguriert wurde.
 Es wechselt in den Access-Point-Modus und startet ein Captive-Portal:
 
-1. Das Gerät öffnet einen **offenen WLAN-Access-Point** mit dem Namen **`ESP32-Display`**.
+1. Das Gerät öffnet einen **offenen WLAN-Access-Point** mit dem Namen **`ESPanel`**.
 2. Verbinden Sie sich von Ihrem Smartphone, Laptop oder Tablet damit — kein Passwort erforderlich.
 3. Die Captive-Portal-Seite öffnet sich automatisch. Falls sie nicht innerhalb weniger
    Sekunden erscheint, öffnen Sie einen Browser und navigieren zu `http://192.168.4.1`.

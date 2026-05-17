@@ -15,7 +15,7 @@ We expect contributors and maintainers to:
 
 If you experience or witness behaviour that violates these standards, please report it via:
 
-- A confidential message in [GitHub Discussions](https://github.com/Eistee82/ESP.IoT.Display/discussions), or
+- A confidential message in [GitHub Discussions](https://github.com/Eistee82/ESPanel/discussions), or
 - A direct private GitHub message to the repository owner.
 
 Reports are handled confidentially. Project maintainers are responsible for clarifying standards, responding to incidents fairly and consistently, and may remove, edit, or reject contributions that are not aligned with this Code of Conduct.

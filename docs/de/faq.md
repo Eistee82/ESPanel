@@ -53,7 +53,7 @@ Mögliche Ursachen:
 ## WLAN verbindet sich nie / das Captive-Portal erscheint nicht
 
 1. Verbinden Sie sich von einem Smartphone oder Laptop mit dem offenen
-   WLAN-Access-Point `ESP32-Display`.
+   WLAN-Access-Point `ESPanel`.
 2. Falls das Captive-Portal nicht automatisch erscheint, öffnen Sie einen
    Browser und navigieren zu `http://192.168.4.1`.
 3. Wählen Sie **Configure WiFi**, wählen Sie Ihr Netzwerk, geben Sie das
@@ -158,7 +158,7 @@ Web-Oberfläche zu gelangen.
 
 Falls das OLED beschädigt ist oder nicht rendert, können Sie die IP-Adresse
 des Geräts in der DHCP-Clienttabelle Ihres Routers finden — suchen Sie nach
-einem Gerät namens `ESP32-Display` oder mit dem MAC-Präfix von Espressif Systems.
+einem Gerät namens `ESPanel` oder mit dem MAC-Präfix von Espressif Systems.
 
 ---
 
@@ -182,7 +182,7 @@ sehr schnell Updates von einem externen Skript übertragen (z. B. schneller als
 ## Wo kann ich einen Fehler melden oder eine Funktion anfragen?
 
 Öffnen Sie ein Issue im GitHub-Repository:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Bei Sicherheitsproblemen lesen Sie bitte zuerst [SECURITY.md](../../SECURITY.md),
 bevor Sie öffentlich posten.

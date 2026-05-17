@@ -138,7 +138,7 @@ public:
         u8g2->clearBuffer();
         u8g2->setFont(u8g2_font_6x10_tr);
         u8g2->drawStr(10, 25, "WiFi Setup...");
-        u8g2->drawStr(10, 40, "AP: ESP32-Display");
+        u8g2->drawStr(10, 40, "AP: ESPanel");
         u8g2->sendBuffer();
         memcpy(stableBuffer, u8g2->getBufferPtr(), DISPLAY_BUFFER_SIZE);
     }

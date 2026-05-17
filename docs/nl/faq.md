@@ -46,7 +46,7 @@ Mogelijke oorzaken:
 
 ## WiFi maakt nooit verbinding / de captive portal verschijnt niet
 
-1. Maak verbinding met het open WiFi-toegangspunt `ESP32-Display` via een telefoon of
+1. Maak verbinding met het open WiFi-toegangspunt `ESPanel` via een telefoon of
    laptop.
 2. Als de captive portal niet automatisch verschijnt, open dan een browser en ga naar
    `http://192.168.4.1`.
@@ -143,7 +143,7 @@ door het systeemelement `sys_ip` linksboven op het scherm, bijv. `192.168.1.42`)
 Open `http://<dat-ip>/` in een browser op hetzelfde netwerk om de web UI te bereiken.
 
 Als de OLED beschadigd is of niet weergeeft, kunt u het IP-adres van het apparaat vinden
-via de DHCP-clienttabel van uw router — zoek naar een apparaat met de naam `ESP32-Display`
+via de DHCP-clienttabel van uw router — zoek naar een apparaat met de naam `ESPanel`
 of met het MAC-adresprefix van Espressif Systems.
 
 ---
@@ -167,7 +167,7 @@ een extern script (bijv. sneller dan ~10 Hz), probeer dan het volgende:
 ## Waar kan ik een fout melden of een functie aanvragen?
 
 Open een issue op de GitHub-repository:
-`https://github.com/Eistee82/ESP.IoT.Display/issues`
+`https://github.com/Eistee82/ESPanel/issues`
 
 Voor beveiligingsproblemen leest u eerst [SECURITY.md](../../SECURITY.md) voordat u
 openbaar publiceert.

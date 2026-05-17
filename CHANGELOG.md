@@ -25,5 +25,5 @@ _Future changes will be listed here before next release._
   PCD8544 displays).
 - Full documentation in 11 languages.
 
-[Unreleased]: https://github.com/Eistee82/ESP.IoT.Display/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Eistee82/ESP.IoT.Display/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Eistee82/ESPanel/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Eistee82/ESPanel/releases/tag/v1.0.0

@@ -2,9 +2,9 @@
     {
         "id": "esp_display_tab",
         "type": "tab",
-        "label": "ESP.IoT.Display",
+        "label": "ESPanel",
         "disabled": false,
-        "info": "Pushes a value to an ESP.IoT.Display element over the REST API."
+        "info": "Pushes a value to an ESPanel element over the REST API."
     },
     {
         "id": "inject_temp",

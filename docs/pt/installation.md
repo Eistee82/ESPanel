@@ -145,19 +145,30 @@ chip estiver no modo de download.
 
 ---
 
-## 7. Gravar o sistema de ficheiros
+## 7. Gravar o sistema de ficheiros (opcional)
 
-A interface web (`data/www/index.html`) é servida a partir da partição LittleFS.
-É necessário gravar a imagem do sistema de ficheiros separadamente — caso
-contrário o navegador recebe um erro `404` ao abrir `http://<ip>/`.
+A interface web **não** é um ficheiro separado no dispositivo — é comprimida e
+incorporada directamente no firmware (PROGMEM) pelo script
+`scripts/gen_html_content.py` durante a compilação. Uma gravação normal do
+firmware (`-t upload`) já inclui a interface web completa, pelo que abrir
+`http://<ip>/` nunca devolve um erro `404`.
+
+A partição LittleFS é utilizada apenas para guardar a configuração dos elementos
+(`/config.json`). Nas placas ESP32 / ESP32-S3 / ESP32-C3 o firmware formata esta
+partição automaticamente no primeiro arranque (`LittleFS.begin(true)`) — não é
+necessária nenhuma acção.
+
+Nas placas **ESP8266** o LittleFS não é formatado automaticamente. Gravar uma
+imagem do sistema de ficheiros uma vez garante que a configuração pode ser
+guardada desde o primeiro arranque:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-Este passo é obrigatório uma vez após a clonagem inicial e novamente sempre que
-se modificar algum ficheiro em `data/`. As actualizações normais do firmware
-(`-t upload`) não apagam a partição do sistema de ficheiros.
+Esta é a única situação em que `uploadfs` é necessário. O conteúdo do directório
+`data/` é apenas utilizado durante a compilação e não é lido pelo firmware em
+tempo de execução.
 
 ---
 
@@ -176,6 +187,8 @@ Entra em modo de ponto de acesso e executa um portal cativo:
    detectadas, introduza a palavra-passe e toque em **Save**.
 6. O dispositivo reinicia e liga-se à sua rede WiFi.
 7. O OLED apresenta o endereço IP atribuído (ex.: `192.168.1.42`).
+
+![OLED a apresentar o IP do dispositivo após o primeiro arranque](../img/display/heltec-default.png)
 
 ---
 

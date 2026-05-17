@@ -2,162 +2,146 @@
 
 [← Voltar ao manual em português](README.md)
 
+> A interface web em si está em alemão. Este guia apresenta o rótulo alemão de
+> cada controlo juntamente com o seu significado, para que a interface possa ser
+> utilizada independentemente do idioma de leitura.
+
 ## Índice
 
 1. [Abrir a Interface Web](#1-abrir-a-interface-web)
-2. [Disposição do ecrã principal](#2-disposição-do-ecrã-principal)
-3. [Lista de elementos](#3-lista-de-elementos)
-4. [Canvas de pré-visualização em tempo real](#4-canvas-de-pré-visualização-em-tempo-real)
-5. [Adicionar um elemento](#5-adicionar-um-elemento)
-6. [Editar um elemento](#6-editar-um-elemento)
-7. [Resumo dos tipos de elementos](#7-resumo-dos-tipos-de-elementos)
-8. [Elementos de sistema](#8-elementos-de-sistema)
-9. [Guardar a configuração](#9-guardar-a-configuração)
-10. [Importar e exportar](#10-importar-e-exportar)
-11. [Actualizações em tempo real via WebSocket](#11-actualizações-em-tempo-real-via-websocket)
+2. [Disposição do ecrã](#2-disposição-do-ecrã)
+3. [Canvas de pré-visualização em tempo real](#3-canvas-de-pré-visualização-em-tempo-real)
+4. [Adicionar um elemento](#4-adicionar-um-elemento)
+5. [Seleccionar e editar um elemento](#5-seleccionar-e-editar-um-elemento)
+6. [Tipos de elementos](#6-tipos-de-elementos)
+7. [Elementos de sistema](#7-elementos-de-sistema)
+8. [Diálogo de definições](#8-diálogo-de-definições)
+9. [Guardar, exportar e importar](#9-guardar-exportar-e-importar)
+10. [Testador de API integrado](#10-testador-de-api-integrado)
+11. [Modo de ecrã completo](#11-modo-de-ecrã-completo)
 
 ---
 
 ## 1. Abrir a Interface Web
 
 Após o dispositivo se ligar à sua rede WiFi, o OLED apresenta o endereço IP
-atribuído, por exemplo `192.168.1.42`. Abra qualquer navegador web moderno em
-qualquer dispositivo na mesma rede e aceda a:
+atribuído, por exemplo `192.168.1.42`. Abra um navegador em qualquer dispositivo
+na mesma rede e aceda a:
 
 ```
 http://192.168.1.42/
 ```
 
-A interface web é carregada a partir da PROGMEM (o próprio firmware), pelo que
-está sempre sincronizada com a versão do firmware instalado. Não é necessária
-ligação à Internet.
+A página está incorporada no próprio firmware (PROGMEM), pelo que corresponde
+sempre à versão do firmware instalado e não requer ligação à Internet.
 
-![Web UI overview](../img/webui/01-overview.png)
-
----
-
-## 2. Disposição do ecrã principal
-
-A página está dividida em quatro áreas:
-
-- **Cabeçalho** — apresenta a versão do firmware (obtida via `GET /api/info`) e
-  um indicador de estado da ligação WebSocket ao dispositivo.
-- **Canvas de pré-visualização em tempo real** — espelho com precisão ao pixel,
-  a 3× de escala, do OLED físico, actualizado em tempo real. O que vê no canvas
-  é exactamente o que o hardware está a apresentar nesse momento.
-- **Lista de elementos** — tabela com todos os elementos do ecrã. As colunas
-  mostram o nome, o tipo, a posição (x, y) e o valor ou estado actual. Clique
-  em qualquer linha para seleccionar e editar o elemento correspondente.
-- **Botões de acção** — Adicionar (criar novo elemento), Guardar (persistir a
-  configuração actual na flash), Exportar (descarregar JSON), Importar (carregar
-  JSON) e Eliminar (remover o elemento seleccionado).
+![Visão geral da Interface Web](../img/webui/01-overview.png)
 
 ---
 
-## 3. Lista de elementos
+## 2. Disposição do ecrã
 
-Cada linha da lista de elementos representa um `DisplayElement`:
+A página tem três áreas:
 
-| Coluna | Descrição |
+- **Cabeçalho** — o título `ESP32 Display Controller` com a versão do firmware
+  e o nome da placa (ex.: `v1.0.0 / heltec-wifi-kit-32-v3`), seguido de cinco
+  botões: **Vollbild** (ecrã completo), **Export** (exportar), **Import**
+  (importar), **Einstellungen** (definições) e **Speichern** (guardar).
+- **Painel canvas** (centro) — a pré-visualização em tempo real, os cinco botões
+  de criação de elementos por baixo, e o testador de API integrado abaixo desses.
+- **Painel de elemento** (direita, com o cabeçalho **Element**) — um menu
+  pendente para escolher um elemento e o formulário de propriedades do elemento
+  seleccionado.
+
+---
+
+## 3. Canvas de pré-visualização em tempo real
+
+O canvas espelha o OLED a uma escala de 4× (um ecrã de 128×64 é apresentado como
+512×256 px). O navegador efectua pedidos `GET /api/display` cerca de duas vezes
+por segundo e redesenha o canvas, pelo que a pré-visualização acompanha o
+hardware com um atraso de aproximadamente meio segundo. Os píxeis são
+desenhados em ciano sobre preto — o mesmo conteúdo que o OLED físico apresenta.
+
+Pode trabalhar directamente no canvas:
+
+- **Clique** num elemento para o seleccionar — um contorno vermelho marca a selecção.
+- **Arraste** um elemento seleccionado para o mover. Ao soltar, a nova posição é
+  enviada para o dispositivo via `PUT /api/elements/<name>` e guardada na flash.
+- **Clique num espaço vazio** para desseleccionar.
+
+![Canvas de pré-visualização em tempo real](../img/webui/04-canvas-preview.png)
+
+---
+
+## 4. Adicionar um elemento
+
+Cinco botões abaixo do canvas criam elementos, um por tipo:
+
+| Botão | Cria |
 |---|---|
-| Nome | Cadeia de texto com identificador único (ex.: `temp`, `sys_ip`) |
-| Tipo | `text`, `bar`, `rect`, `line` ou `wifi_icon` |
-| Posição | Coordenadas x e y em píxeis do ecrã (origem no canto superior esquerdo) |
-| Valor / Estado | Valor de texto actual para elementos de texto; nível de preenchimento para barras |
+| **+ Text** | um elemento de texto |
+| **+ Balken** | um elemento de barra |
+| **+ Rechteck** | um elemento de rectângulo |
+| **+ Linie** | um elemento de linha |
+| **+ WiFi Icon** | um elemento de ícone de sinal WiFi |
 
-Os **elementos de sistema** (nomes com o prefixo `sys_`) são apresentados com
-um ícone de cadeado. Não podem ser eliminados permanentemente — se removidos
-via API, são automaticamente recriados no próximo reinício por
-`ensureSystemElements()`. Todos os outros elementos pertencem ao utilizador e
-podem ser adicionados, editados ou removidos livremente.
+Clique num botão; o navegador solicita um nome (`Name des Elements:`). Introduza
+um nome único e confirme. O elemento é criado via `POST /api/elements` com
+propriedades predefinidas, guardado na flash, colocado na posição (10, 10) e
+seleccionado imediatamente para que possa editá-lo.
 
----
-
-## 4. Canvas de pré-visualização em tempo real
-
-O canvas de pré-visualização renderiza o conteúdo do OLED no navegador a 3× de
-escala (portanto, um ecrã de 128×64 aparece como um canvas de 384×192 px). O
-firmware envia actualizações do framebuffer para o navegador via ligação
-WebSocket em `/ws` sempre que o conteúdo do ecrã muda.
-
-Como a cadeia de renderização é idêntica à do hardware, a pré-visualização tem
-precisão ao pixel — incluindo métricas de tipo de letra, nível de preenchimento
-de barras e sobreposição de elementos. Não existe renderização simulada separada
-do dispositivo; a pré-visualização é alimentada por dados em tempo real
-provenientes do hardware.
-
-Se a ligação WebSocket cair (reinício do dispositivo, interrupção de rede), o
-canvas apresenta uma sobreposição de "desligado" e reconnecta automaticamente.
+Os nomes dos elementos têm de ser únicos — reutilizar um nome apresenta um erro.
+O firmware suporta no máximo 20 elementos no total, incluindo os 5 elementos de
+sistema.
 
 ---
 
-## 5. Adicionar um elemento
+## 5. Seleccionar e editar um elemento
 
-1. Clique no botão **Add** na barra de acções.
-2. Abre-se uma caixa de diálogo.
+Seleccione um elemento de uma de duas formas:
 
-   ![Add element dialog](../img/webui/02-add-dialog.png)
+- escolha-o no menu pendente **Element** no topo do painel direito, ou
+- clique nele no canvas.
 
-3. Preencha os campos obrigatórios:
-   - **Name** — cadeia de texto com identificador único. Letras, dígitos,
-     hífenes e underscores são opções seguras. O nome é utilizado como segmento
-     de URL nas chamadas REST (`/api/elements/<name>`, `/api/value/<name>`).
-   - **Type** — seleccione um de `text`, `bar`, `rect`, `line`, `wifi_icon`.
-   - **X / Y** — canto superior esquerdo do elemento em píxeis do ecrã.
-     (0, 0) é o canto superior esquerdo do ecrã.
-   - **Campos específicos do tipo** — aparecem após seleccionar o tipo (ex.:
-     tamanho de letra, largura/altura, direcção).
-4. Clique em **Create**. O elemento é enviado para `POST /api/elements`, aparece
-   imediatamente na lista de elementos e fica visível no canvas de
-   pré-visualização.
+O formulário de propriedades aparece então:
 
-O elemento é também guardado automaticamente em LittleFS quando criado através
-da caixa de diálogo (o firmware chama `config.save()` em `POST /api/elements`).
+- **Name**, **Typ** (tipo) — só de leitura.
+- **X**, **Y** — posição em píxeis do ecrã; (0, 0) é o canto superior esquerdo.
+- **Sichtbar** (visível) — desmarque para ocultar o elemento sem o eliminar.
+- **Campos específicos do tipo** — consulte a [secção 6](#6-tipos-de-elementos).
+- **Loeschen** (eliminar) — remove o elemento após um pedido de confirmação.
+
+Cada alteração é enviada imediatamente como `PUT /api/elements/<name>` e
+persistida na flash; o canvas reflecte-a no próximo ciclo de consulta. Não
+existe um passo de "aplicar" separado.
+
+![Formulário de propriedades do elemento](../img/webui/02-element-editor.png)
 
 ---
 
-## 6. Editar um elemento
+## 6. Tipos de elementos
 
-**Através do painel de propriedades:**
+O formulário de propriedades apresenta campos diferentes consoante o tipo de
+elemento:
 
-1. Clique numa linha da lista de elementos para a seleccionar.
-2. O painel de propriedades abre à direita (ou numa modal em ecrãs estreitos).
-
-   ![Element editor panel](../img/webui/03-element-editor.png)
-
-3. Altere o valor de qualquer propriedade. Cada alteração é enviada para
-   `PUT /api/elements/<name>` imediatamente e reflectida no canvas de
-   pré-visualização sem recarregar a página.
-
-**Através de arrastar e largar no canvas:**
-
-1. Clique num elemento no canvas de pré-visualização para o seleccionar.
-2. Arraste-o para uma nova posição. Os valores x/y no painel de propriedades
-   actualizam-se enquanto arrasta, e o OLED do hardware actualiza em tempo real.
-3. Solte para confirmar a nova posição. O firmware persiste a alteração em
-   LittleFS automaticamente.
-
----
-
-## 7. Resumo dos tipos de elementos
-
-| Tipo | Finalidade |
+| Tipo | Campos no formulário de propriedades (rótulo alemão — significado) |
 |---|---|
-| `text` | Apresenta uma cadeia de texto utilizando um de cinco tipos de letra bitmap integrados |
-| `bar` | Barra de progresso/nível horizontal ou vertical |
-| `rect` | Rectângulo preenchido ou com contorno, opcionalmente com cantos arredondados |
-| `line` | Linha horizontal ou vertical de comprimento fixo |
-| `wifi_icon` | Glifo de sinal WiFi com escala automática baseado no RSSI em tempo real |
+| `text` | **Schriftgroesse** (tamanho de letra: tiny / small / medium / large / xlarge), **Ausrichtung** (alinhamento: Links / Mitte / Rechts), **Wert** (o valor de texto), **Datumsformat** (formato strftime — apresentado para `sys_datetime`) |
+| `bar` | **Breite** (largura), **Hoehe** (altura), **Richtung** (direcção: horizontal / vertical), **Wert (0-1)** (nível de preenchimento) |
+| `rect` | **Breite** (largura), **Hoehe** (altura), **Gefuellt** (preenchido), **Eckenradius** (raio dos cantos) |
+| `line` | **Laenge** (comprimento), **Richtung** (direcção) |
+| `wifi_icon` | **Breite** (largura), **Hoehe** (altura) |
 
-Consulte a [Referência de Elementos](elements.md) para a listagem completa de
-propriedades de cada tipo.
+Consulte a [Referência de Elementos](elements.md) para todas as propriedades, os
+seus valores predefinidos e os valores permitidos.
 
 ---
 
-## 8. Elementos de sistema
+## 7. Elementos de sistema
 
 Os elementos de sistema são criados automaticamente no primeiro arranque e
-recriados se estiverem em falta. Os seus nomes são reservados; não os reutilize
+recriados caso estejam em falta. Os seus nomes são reservados; não os reutilize
 para elementos de utilizador.
 
 | Nome | Tipo | Posição predefinida | Descrição |
@@ -166,122 +150,78 @@ para elementos de utilizador.
 | `sys_rssi` | `text` | x=0, y=12 | Intensidade do sinal WiFi, ex.: `-67 dBm` |
 | `sys_uptime` | `text` | x=0, y=24 | Tempo decorrido desde o último arranque, ex.: `14m` |
 | `sys_datetime` | `text` | x=0, y=36 | Data e hora actuais via NTP, formatadas com strftime |
-| `sys_wifi` | `wifi_icon` | x=114, y=0 | Ícone de intensidade de sinal WiFi (glifo de 4 barras) |
+| `sys_wifi` | `wifi_icon` | x=114, y=0 | Ícone de intensidade de sinal WiFi |
 
 O elemento `sys_datetime` utiliza a propriedade `format` (predefinição:
 `"%H:%M %d.%m."`) para controlar como a data e a hora são apresentadas. Pode
-alterar o formato no painel de propriedades usando quaisquer directivas strftime,
-por exemplo:
+alterar o formato no formulário de propriedades (campo **Datumsformat**) usando
+quaisquer directivas strftime, por exemplo:
 
 - `"%H:%M"` — apenas horas e minutos
 - `"%d.%m.%Y"` — dia/mês/ano
 - `"%a %H:%M"` — dia da semana abreviado + hora
 
----
-
-## 9. Guardar a configuração
-
-As edições feitas através do **painel de propriedades** e do **arrastar e
-largar** são enviadas para o firmware imediatamente via REST e têm efeito no
-OLED do hardware sem qualquer acção de gravação. Contudo, são também
-automaticamente persistidas em LittleFS pelo firmware em cada chamada `PUT`.
-
-As edições enviadas directamente via **WebSocket** (ex.: a partir de um script
-externo) actualizam os valores dos elementos em memória e o ecrã em tempo real,
-mas **não** são automaticamente guardadas na flash. Chame `POST /api/save` (ou
-clique no botão **Save** na interface web) após uma série de actualizações de
-valores via WebSocket se desejar que sobrevivam a um reinício.
-
-O botão Save na interface web chama `POST /api/save` e apresenta uma confirmação
-assim que o firmware responde.
+Os elementos de sistema aparecem no menu pendente **Element** com o sufixo
+`(System)`. Podem ser reposicionados ou ocultados, mas se eliminados são
+recriados nas suas posições predefinidas no próximo reinício.
 
 ---
 
-## 10. Importar e exportar
+## 8. Diálogo de definições
 
-### Exportar
+O botão **Einstellungen** abre um pequeno diálogo que apresenta:
 
-Clique em **Export** para descarregar a lista de elementos actual como ficheiro
-JSON. O ficheiro contém o estado serializado completo de todos os elementos
-(incluindo os elementos de sistema). Exemplo:
+- o **servidor NTP** utilizado para sincronização da hora (`pool.ntp.org`, fixo
+  no firmware), e
+- uma nota sobre a alteração das credenciais WiFi.
 
-```json
-[
-  {
-    "name": "sys_ip",
-    "type": "text",
-    "x": 0,
-    "y": 0,
-    "visible": true,
-    "isSystem": true,
-    "fontSize": "small",
-    "value": "192.168.1.42",
-    "align": "left"
-  },
-  {
-    "name": "temp",
-    "type": "text",
-    "x": 0,
-    "y": 50,
-    "visible": true,
-    "isSystem": false,
-    "fontSize": "medium",
-    "value": "21.5 °C",
-    "align": "left"
-  }
-]
-```
-
-### Importar
-
-Clique em **Import** e seleccione um ficheiro JSON exportado anteriormente. A
-operação de importação chama `POST /api/import`, que:
-
-1. Remove todos os elementos actuais da memória.
-2. Carrega os elementos do JSON enviado.
-3. Chama `ensureSystemElements()` para readicionar os elementos de sistema em falta.
-4. Guarda o resultado em LittleFS.
-
-**Atenção:** A importação substitui todos os elementos actuais. Exporte primeiro
-se quiser uma cópia de segurança. Os elementos de sistema são sempre recriados
-mesmo que estejam ausentes do ficheiro de importação, pelo que o ecrã permanece
-funcional.
+Feche-o com **Schliessen**. Para repor efectivamente as credenciais WiFi
+guardadas, siga [Instalação → Repor as credenciais WiFi](installation.md#10-repor-as-credenciais-wifi).
 
 ---
 
-## 11. Actualizações em tempo real via WebSocket
+## 9. Guardar, exportar e importar
 
-A interface web mantém uma ligação WebSocket persistente a `ws://<ip>/ws`. Este
-mesmo endpoint está disponível para aplicações externas para envio de valores com
-alta frequência sem o overhead do HTTP.
+- **Speichern** (guardar) — chama `POST /api/save`; o botão apresenta
+  brevemente `Gespeichert!`. As edições feitas através do formulário de
+  propriedades e do arrastar no canvas são *já* guardadas automaticamente — cada
+  `PUT` persiste na flash. Um guardar explícito é principalmente útil após
+  actualizações de valor enviadas do exterior (`POST /api/value/<name>` ou o
+  endpoint WebSocket), que não guardam automaticamente.
+- **Export** (exportar) — descarrega a lista completa de elementos como ficheiro
+  JSON (`esp32_display_config.json`).
+- **Import** (importar) — escolha um ficheiro JSON exportado anteriormente. Após
+  confirmação, substitui todos os elementos via `POST /api/import`; os elementos
+  de sistema em falta são recriados automaticamente.
 
-O navegador utiliza o WebSocket para:
+---
 
-- Receber actualizações em tempo real do ecrã (dados de píxeis enviados pelo
-  dispositivo).
-- Apresentar um indicador de estado da ligação no cabeçalho (ponto verde =
-  ligado, ponto vermelho = a reconnectar).
-- Opcionalmente enviar actualizações de elementos a partir do painel de
-  propriedades quando a latência é importante.
+## 10. Testador de API integrado
 
-O código externo pode ligar-se ao mesmo WebSocket:
+Por baixo do canvas a página lista os endpoints REST do dispositivo com controlos
+interactivos para experimentar — pode enviar um pedido e ver a resposta sem
+nenhuma ferramenta externa. A secção geral (**Allgemeine API Endpoints**) cobre
+`GET /api/elements`, `POST /api/elements` e `POST /api/save`. Quando um elemento
+está seleccionado, uma secção específica do elemento adiciona
+`POST /api/value/<name>`, `PUT /api/elements/<name>` e
+`DELETE /api/elements/<name>` para esse elemento.
 
-```javascript
-const ws = new WebSocket("ws://192.168.1.42/ws");
+Uma caixa **ioBroker Blockly Tipp** apresenta o HTTP POST exacto necessário para
+enviar um valor a partir do ioBroker.
 
-ws.onopen = () => {
-  // Update element "temp" to a new value
-  ws.send(JSON.stringify({ name: "temp", value: "23.1 °C" }));
-};
+![Testador de API integrado](../img/webui/03-api-tester.png)
 
-ws.onmessage = (event) => {
-  const msg = JSON.parse(event.data);
-  if (msg.ok) console.log("Update accepted");
-  if (msg.error) console.error("Error:", msg.error);
-};
-```
+Para o protocolo completo consulte a [Referência da API](api.md); para
+configurações prontas a usar com sistemas de automação residencial consulte o
+[Guia de Integração](integration.md).
 
-O firmware responde a cada mensagem recebida com `{"ok":true}` em caso de
-sucesso ou `{"error":"<reason>"}` em caso de falha. Consulte
-[Referência da API — WebSocket](api.md#12-websocket) para o protocolo completo
-de mensagens.
+---
+
+## 11. Modo de ecrã completo
+
+O botão **Vollbild** oculta o cabeçalho, os botões de criação e o painel de
+propriedades, e escala o canvas para preencher a janela — útil quando o próprio
+navegador serve de ecrã. Um botão **Zurueck** (voltar) no canto permite sair do
+modo de ecrã completo. Acrescentar `?fullscreen` ao URL
+(`http://192.168.1.42/?fullscreen`) abre a página directamente em modo de ecrã
+completo.

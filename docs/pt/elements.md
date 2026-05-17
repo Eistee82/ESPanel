@@ -50,17 +50,20 @@ monocromáticos integrados do U8g2.
 
 ### Tamanhos de letra
 
-| Valor de `fontSize` | Altura aproximada em píxeis | Utilização típica |
-|---|---|---|
-| `"tiny"` | ~5 px | Linhas de estado densas, etiquetas |
-| `"small"` | ~8 px | Predefinição; cabe em 8 linhas num ecrã de 64 px de altura |
-| `"medium"` | ~12 px | Valores legíveis |
-| `"large"` | ~16 px | Leituras em destaque |
-| `"xlarge"` | ~24 px | Valor único grande (ex.: temperatura) |
+Cada `fontSize` selecciona um tipo de letra bitmap U8g2 fixo incorporado no
+firmware:
 
-As alturas exactas em píxeis dependem do tipo de letra U8g2 seleccionado para
-cada nível de tamanho no firmware. A largura dos caracteres é proporcional ao
-glifo de cada caractere.
+| `fontSize` | Tipo de letra U8g2 | Tamanho de célula | Utilização típica |
+|---|---|---|---|
+| `"tiny"` | `u8g2_font_5x7_tr` | 5×7 px | Linhas de estado densas, etiquetas |
+| `"small"` | `u8g2_font_6x10_tr` | 6×10 px | Predefinição; cabe em ~6 linhas num ecrã de 64 px |
+| `"medium"` | `u8g2_font_7x14_tr` | 7×14 px | Valores legíveis |
+| `"large"` | `u8g2_font_10x20_tr` | 10×20 px | Leituras em destaque |
+| `"xlarge"` | `u8g2_font_logisoso32_tr` | ~32 px de altura | Valor único grande (ex.: temperatura) |
+
+Os tipos de letra `tiny`–`large` têm largura fixa — o nome codifica o tamanho
+da célula em píxeis; `xlarge` utiliza o tipo de letra de apresentação
+`logisoso32` de grande dimensão.
 
 ### Exemplo JSON
 
@@ -254,7 +257,7 @@ Os elementos de sistema são criados automaticamente no primeiro arranque por
 | `sys_datetime` | `text` | 0 | 36 | `small` | `"NTP..."` | Data/hora via NTP; formato `"%H:%M %d.%m."` |
 | `sys_wifi` | `wifi_icon` | 114 | 0 | — | — | Canto superior direito; 14×12 px; glifo RSSI automático |
 
-Para detalhes completos do comportamento, consulte [Interface Web — Elementos de sistema](webui.md#8-elementos-de-sistema).
+Para detalhes completos do comportamento, consulte [Interface Web — Elementos de sistema](webui.md#7-elementos-de-sistema).
 
 É possível reposicionar ou ocultar qualquer elemento de sistema via
 `PUT /api/elements/<name>` sem afectar as suas actualizações automáticas de

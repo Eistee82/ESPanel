@@ -4,18 +4,20 @@
 
 ---
 
-## The browser shows a 404 when I open `http://<ip>/`
+## The web UI does not load / the page is blank
 
-The web UI is served from the LittleFS filesystem partition, which must be
-flashed separately from the firmware. Run:
+The web UI is embedded directly in the firmware (PROGMEM), so a successful
+firmware flash always includes it — `http://<ip>/` never returns a `404`.
 
-```bash
-pio run -e <env> -t uploadfs
-```
+If the page does not load at all:
 
-This needs to be done at least once after the initial clone, and again whenever
-you modify any file under `data/`. A plain firmware update (`-t upload`) does
-not touch the filesystem partition.
+1. Confirm the device is on your network — its IP is shown on the OLED. Ping it.
+2. Make sure you are using `http://` and not `https://` — the firmware serves
+   plain HTTP only.
+3. Some browsers cache an old page. Reload with a cache bypass (Ctrl+F5).
+
+If the page loads but the live preview canvas stays black, the firmware's
+display subsystem may not have initialised — power-cycle the device.
 
 ---
 

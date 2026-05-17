@@ -10,7 +10,7 @@
 4. [Cloning the repository](#4-cloning-the-repository)
 5. [Building the firmware](#5-building-the-firmware)
 6. [Flashing the firmware](#6-flashing-the-firmware)
-7. [Flashing the filesystem](#7-flashing-the-filesystem)
+7. [Flashing the filesystem (optional)](#7-flashing-the-filesystem-optional)
 8. [First boot — WiFi captive portal](#8-first-boot--wifi-captive-portal)
 9. [Browsing to the Web UI](#9-browsing-to-the-web-ui)
 10. [Resetting WiFi credentials](#10-resetting-wifi-credentials)
@@ -143,19 +143,28 @@ automatically once the chip is in download mode.
 
 ---
 
-## 7. Flashing the filesystem
+## 7. Flashing the filesystem (optional)
 
-The web UI (`data/www/index.html`) is served from the LittleFS partition. You
-must flash the filesystem image separately — otherwise the browser receives a
-`404` when opening `http://<ip>/`.
+The web UI is **not** a separate file on the device — it is compressed and
+embedded directly into the firmware (PROGMEM) by `scripts/gen_html_content.py`
+at build time. A normal firmware flash (`-t upload`) therefore already includes
+the complete web UI, and opening `http://<ip>/` never returns a `404`.
+
+The LittleFS partition is used only to store the element configuration
+(`/config.json`). On ESP32 / ESP32-S3 / ESP32-C3 the firmware formats this
+partition automatically on first boot (`LittleFS.begin(true)`) — no action is
+needed.
+
+On **ESP8266** boards LittleFS is not auto-formatted. Flashing a filesystem
+image once ensures the configuration can be saved from the very first boot:
 
 ```bash
 pio run -e <env> -t uploadfs
 ```
 
-This step is required once after the initial clone and again whenever you modify
-any file under `data/`. Normal firmware updates (`-t upload`) do not erase the
-filesystem partition.
+This is the only situation in which `uploadfs` is required. The contents of the
+`data/` directory are build-time sources only and are not read by the firmware
+at runtime.
 
 ---
 
@@ -174,6 +183,8 @@ access-point mode and runs a captive portal:
    tap **Save**.
 6. The device reboots and joins your WiFi network.
 7. The OLED shows the assigned IP address (e.g. `192.168.1.42`).
+
+![OLED showing the device IP after first boot](../img/display/heltec-default.png)
 
 ---
 

@@ -15,7 +15,7 @@ configuration across reboots in LittleFS. No firmware re-flash needed for
 content changes.
 
 ## Features
-- Configurable layout via Web UI with live preview (mirrors the hardware OLED in real time over WebSocket)
+- Configurable layout via Web UI with live preview that mirrors the hardware OLED in real time
 - Element types: text, bar, rect, line, wifi_icon — plus auto-managed system elements (IP, RSSI, uptime, time, WiFi indicator)
 - REST API and WebSocket for external integration (ioBroker, Home Assistant, Node-RED, ...)
 - Persistent configuration in LittleFS — survives reboots
@@ -50,7 +50,8 @@ Full pin notes and wiring details: [docs/en/installation.md](docs/en/installatio
 git clone https://github.com/Eistee82/ESP.IoT.Display.git
 cd ESP.IoT.Display
 pio run -e <your-board-env> -t upload
-pio run -e <your-board-env> -t uploadfs
+# ESP8266 boards only — formats LittleFS so the configuration persists:
+# pio run -e <your-board-env> -t uploadfs
 ```
 
 After the first flash, the device opens an open WiFi access point named

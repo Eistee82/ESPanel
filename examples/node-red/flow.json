@@ -1,0 +1,48 @@
+[
+    {
+        "id": "esp_display_tab",
+        "type": "tab",
+        "label": "ESP.IoT.Display",
+        "disabled": false,
+        "info": "Pushes a value to an ESP.IoT.Display element over the REST API."
+    },
+    {
+        "id": "inject_temp",
+        "type": "inject",
+        "z": "esp_display_tab",
+        "name": "Example temperature",
+        "props": [{ "p": "payload" }],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "topic": "",
+        "payload": "22.4",
+        "payloadType": "num",
+        "x": 170,
+        "y": 120,
+        "wires": [["fn_format"]]
+    },
+    {
+        "id": "fn_format",
+        "type": "function",
+        "z": "esp_display_tab",
+        "name": "Format for /api/value",
+        "func": "msg.headers = { 'Content-Type': 'application/json' };\nmsg.payload = { value: msg.payload + ' °C' };\nreturn msg;",
+        "outputs": 1,
+        "x": 400,
+        "y": 120,
+        "wires": [["http_push"]]
+    },
+    {
+        "id": "http_push",
+        "type": "http request",
+        "z": "esp_display_tab",
+        "name": "POST /api/value/temp",
+        "method": "POST",
+        "ret": "obj",
+        "url": "http://192.168.1.42/api/value/temp",
+        "x": 650,
+        "y": 120,
+        "wires": [[]]
+    }
+]
